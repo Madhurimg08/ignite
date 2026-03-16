@@ -1,0 +1,124 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="CoporateGrepi.master.cs" Inherits="CoursePlayer.MasterPage.CoporateGrepi" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>IDBI</title>
+    <link rel="stylesheet" type="text/css" href="../Styles/CorporateIDBI.css" />
+    <link rel="stylesheet" type="text/css" href="../source/tree-component-idbi.css" />
+    <script type="text/javascript" language="javascript">
+        var IDBI = "1";
+        var Course_ID = '<%=((BusinessEntities.UserSessionData)Session["UserSessionData"]).CourseId%>';
+        var isParticipant = '<%=((BusinessEntities.UserSessionData)Session["UserSessionData"]).IsParticipant%>';
+        var objProgram = window.opener.document.getElementById('hdnProgramID');
+        var EnrolledCID = window.opener.document.getElementById('hdnEnrolledCID');
+        var Program_ID = "0";
+        if (objProgram != null && typeof (objProgram) != "undefined")
+            Program_ID = objProgram.value;
+        var Enrolled_CID = "0";
+        if (EnrolledCID != null && typeof (EnrolledCID) != "undefined")
+            Enrolled_CID = EnrolledCID.value;
+        function ShowHide() {
+        }        
+    </script>
+</head>
+<body oncontextmenu="return false" onunload="CommitPreviousStatus()" class="login">
+    <form id="form1" runat="server">
+    <div id="container">
+        <div id="header" style="display: none">
+            <div class="fltlft">
+                <img src="<%=Request.ApplicationPath %>/Images/CorporateICICI/icici_logo.jpg" alt="IIFL"
+                    width="174" height="54" /></div>
+            <div class="clrrt">
+            </div>
+            <div class="wlcm_area">
+                <img style="cursor: pointer" title="Close" src='<%=Request.ApplicationPath %>/Images/close_btn.gif'
+                    alt="Close" onclick="closeandNavigate()" /></a></div>
+            <div class="clrrt">
+            </div>
+        </div>
+        <div id="MessageHolder" class="FS_messageClosed">
+            <a id="MessageClose" href="javascript:messageCloseRef();">X</a><div id="lblmessage"
+                class="FS_messageBoxInner">
+            </div>
+        </div>
+        <div class="bdy_topbg">
+        </div>
+        <div id="bodycontainer">
+            <div class="subpg_ipd">
+                <div class="cpl_tbg">
+                    <div class="cpl_pghd">
+                        <label runat="server" id="lblCourseName">
+                            Leadership</label></div>
+                    <div id="divTime" class="tlbr_tabs" style="display: none;">
+                        <ul>
+                            <li><a href="#"><span>Timer</span></a></li></ul>
+                    </div>
+                    <div class="tbtn_are">
+                        <a id="liFiles" onclick="OpenPreferences('files')" style="display: none" href="#">
+                            <img src="<%=Request.ApplicationPath %>/Images/spcr.gif" class="grp_btn_files" /></a>
+                        <a onclick="OpenPreferences('notes')" id="liNotes" style="display: none" href="#">
+                            <img src="<%=Request.ApplicationPath %>/Images/spcr.gif" class="bk_btn_notes" /></a>
+                        <a id="liRelatedLinks" onclick="OpenPreferences('relatedlink')" style="display: none"
+                            href="#">
+                            <img src="<%=Request.ApplicationPath %>/Images/spcr.gif" class="usr_btn_links" /></a>
+                        <a id="liBookmark" style="display: none" onclick="OpenPreferences('bookmark')" href="#">
+                            <img src="<%=Request.ApplicationPath %>/Images/spcr.gif" class="bkmr_btn_books" /></a>
+                        <a href="#" id="liCmail" style="display: none">
+                            <img src="<%=Request.ApplicationPath %>/Images/c_m_icn.gif" style="height: 29px;
+                                width: 32px" id="imgCmail" alt="C-Mail" onclick="OpenPreferences('cmail')" />
+                            <span style="vertical-align: super;">Cmail</span></a> <a href="#" id="liEmail" style="display: none">
+                                <img src="<%=Request.ApplicationPath %>/Images/e_m_icn.gif" style="height: 29px;
+                                    width: 32px" alt="E-Mail" id="imgEmail" onclick="OpenPreferences('email')" />
+                                <span style="vertical-align: super;">Email</span></a>
+                        <ul>
+                            <li class="selected" id="liBlog" style="display: none"><a href="#"><span>
+                                <img src="<%=Request.ApplicationPath %>/Images/blog_icn.gif" class="imagebtn" style="height: 29px;
+                                    width: 32px" id="imgBlog" alt="Blog" onclick="OpenPreferences('blog')" /><br />
+                                Blog</span></a></li>
+                            <li class="selected" id="liDF" style="display: none"><a href="#"><span>
+                                <img id="imgDiscussionForum" class="imagebtn" style="height: 29px; width: 32px" src="<%=Request.ApplicationPath %>/Images/df_icn.gif"
+                                    alt='Discussion forum' onclick="OpenPreferences('discussionforum')" /><br />
+                                Discussion forum</span></a></li>
+                            <li class="selected" id="liPodcast" style="display: none"><a href="#"><span>
+                                <img src="<%=Request.ApplicationPath %>/Images/pod_icn.gif" class="imagebtn" style="height: 29px;
+                                    width: 32px" id="imgPodcast" alt="Podcast" onclick="OpenPreferences('podcast')" /><br />
+                                Podcast</span></a></li>
+                            <li class="selected" id="liRSS" style="display: none"><a href="#"><span>
+                                <img src="<%=Request.ApplicationPath %>/Images/RSS_icn.gif" class="imagebtn" style="height: 29px;
+                                    width: 32px" id="imgRSS" alt="Rss Feeds" onclick="OpenPreferences('rss')" /><br />
+                                RssFeeds</span></a></li>
+                            <li class="selected" id="liWiki" style="display: none"><a href="#"><span>
+                                <img src="<%=Request.ApplicationPath %>/Images/wiki_icn.gif" class="imagebtn" style="height: 29px;
+                                    width: 32px" id="imgWiki" alt="Wiki" onclick="OpenPreferences('wiki')" /><br />
+                                Wiki</span></a></li></ul>
+                    </div>
+                    <div class="nav_rt">
+                        <span id="CountDownPanel" style="font-size: 2em"></span>
+                    </div>
+                    <div class="wlcm_area">
+                        <img style="cursor: pointer" title="Close" src='<%=Request.ApplicationPath %>/Images/cross.gif'
+                            alt="Close" onclick="closeandNavigate()" /></div>
+                </div>
+            </div>
+            <div class="clearfloat">
+            </div>
+            <div class="cpl_cont">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
+        <%-- <div id="bodybottom">
+            </div>--%>
+        <div id="footer">
+            <div class="fltrt">
+                © 2010 Excelsoft Technologies.</div>
+            <div class="clearfloat">
+            </div>
+        </div>
+    </form>
+    <script type="text/javascript" src="<%=Request.ApplicationPath %>/Scripts/CountDown.js"
+        language="javascript"></script>
+</body>
+</html>

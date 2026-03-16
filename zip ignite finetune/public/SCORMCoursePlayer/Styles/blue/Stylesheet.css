@@ -1,0 +1,52 @@
+body{ padding:0; margin:0; font-family:Arial, Tahoma, Geneva, sans-serif;}
+    .main_header {
+  background: #000;
+  position:relative;
+  width:100%;
+  height:60px;
+  z-index: 2;
+  margin-top: 0;
+}
+
+#imgLogo {
+  height: 60px!important;
+  width: 183px;
+  padding: 0!important;
+}
+
+.imgLogo img{height: 60px!important;
+  width: 183px;
+  padding: 0!important;}
+  
+  .act_close {
+ margin-right: 20px;
+  float: right;
+  /* margin-top: 20px; */
+  cursor: pointer;
+  right: 0;
+  top: 15px;
+  font-size:12px;
+  position: absolute;
+  top:40px!important;
+}
+
+
+.act_close img {
+    width: 32px;
+    margin-top: -16px;
+    padding-top: 0px;
+    float: right;
+    padding-left: 10px;
+}
+
+.lblTopic
+{
+    padding-left: 10px;
+  margin: 10px 0;
+  font-family: arial;
+}
+
+.back_color
+{
+    background: #000!important;
+}

@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ErrorDescriptions>
+	<Error Code="101" Description="General Exception" Dignostic="General Exception" />
+	<Error Code="102" Description="General Initialization Failure" Dignostic="General Initialization Failure" />
+	<Error Code="103" Description="Already Initialized" Dignostic="Already Initialized" />
+	<Error Code="104" Description="Content Instance Terminated" Dignostic="Content Instance Terminated" />
+	<Error Code="111" Description="General Termination Failure" Dignostic="General Termination Failure" />
+	<Error Code="112" Description="Termination Before Initialization" Dignostic="Termination Before Initialization" />
+	<Error Code="113" Description="Termination After Termination" Dignostic="Termination After Termination" />
+	<Error Code="122" Description="Retrieve Data Before Initialization" Dignostic="Retrieve Data Before Initialization" />
+	<Error Code="123" Description="Retrieve Data After Termination" Dignostic="Retrieve Data After Termination" />
+	<Error Code="132" Description="Store Data Before Initialization" Dignostic="Store Data Before Initialization" />
+	<Error Code="133" Description="Store Data After Termination" Dignostic="Store Data After Termination" />
+	<Error Code="142" Description="Commit Before Initialization" Dignostic="Commit Before Initialization" />
+	<Error Code="143" Description="Commit After Termination" Dignostic="Commit After Termination" />
+	<Error Code="201" Description="General Argument Error" Dignostic="General Argument Error" />
+	<Error Code="301" Description="General Get Failure" Dignostic="General Get Failure" />
+	<Error Code="351" Description="General Set Failure" Dignostic="General Set Failure" />
+	<Error Code="391" Description="General Commit Failure" Dignostic="General Commit Failure" />
+	<Error Code="401" Description="Undefined Data Model Element" Dignostic="Undefined Data Model Element" />
+	<Error Code="402" Description="Unimplemented Data Model Element" Dignostic="Unimplemented Data Model Element" />
+	<Error Code="403" Description="Data Model Element Value Not Initialized" Dignostic="Data Model Element Value Not Initialized" />
+	<Error Code="404" Description="Data Model Element Is Read Only" Dignostic="Data Model Element Is Read Only" />
+	<Error Code="405" Description="Data Model Element Is Write Only" Dignostic="Data Model Element Is Write Only" />
+	<Error Code="406" Description="Data Model Element Type Mismatch" Dignostic="Data Model Element Type Mismatch" />
+	<Error Code="407" Description="Data Model Element Value Out Of Range" Dignostic="Data Model Element Value Out Of Range" />
+	<Error Code="408" Description="Data Model Dependency Not Established" Dignostic="Data Model Dependency Not Established" />	
+</ErrorDescriptions>

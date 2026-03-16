@@ -1,0 +1,264 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Corporate.master.cs"
+    Inherits="CoursePlayer.MasterPage.Corporate" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title><%=objbasepage.Internationalization("TITLE")%></title>
+  <%--  <link rel="stylesheet" type="text/css" href="../Styles/style_sub.css" />--%>
+    <link rel="stylesheet" type="text/css" id="lnkMainStyle" runat="server"/>
+    <link rel="stylesheet" type="text/css" href="../source/tree_component_Cor.css" />
+    <%--<script src="<%=Request.ApplicationPath %>/Scripts/jquery-1.4.2.min.js" type="text/javascript"></script>
+    <script src="<%=Request.ApplicationPath %>/Scripts/jquery-ui-1.7.2.custom.min.js"
+        type="text/javascript"></script>--%>
+    <script language="javascript" type="text/javascript">
+        var LangQ = '<%=Session["Language"]%>';
+        var UserType = '<%=Session["UserType"]%>';
+        var IsArabic = false;
+        try {
+            
+            if ('<%=Session["language"]%>' == "ar")
+            {                
+                IsArabic = true;
+            }
+        }
+        catch(ex){
+        }
+
+        function closeandNavigate1() {        
+          <%-- <% if (Request.QueryString["Mode"] != "preview")
+			{%>
+				CommitPreviousStatus();
+			<%}%>--%>
+            if (d('<%=hdnclose.ClientID%>').value == "1" )
+            {
+                window.close();
+            }
+            else {
+                if (!window.opener.closed) {
+                    window.opener.location.href = window.opener.location.href;
+                    self.close();
+                }
+            }
+        }
+
+
+        function getQueryString() {
+            
+            var result = {}, queryString = location.search.substring(1),
+              re = /([^&=]+)=([^&]*)/g, m;
+
+            while (m = re.exec(queryString)) {
+                result[decodeURIComponent(m[1])] = decodeURIComponent(m[2]);
+            }
+
+            return result;
+        }
+
+
+        function ShowApplications(Mode) {
+            
+            var URL = "";
+            try {
+                var message = "{}";
+                var response = $.ajax({
+                    type: "POST",
+                    data: message,
+                    async: false,
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    url: requestPath + "/AjaxMethods.aspx/CheckSessionExpiry"
+                });
+                if (response.status == 200 && response.readyState == 4) {
+                    var res = eval('(' + response.responseText + ')')
+                    if (res.d == "timeout") {
+                        alertandnavigate();
+                    }
+                    else {
+                        if (Mode == 1) {
+                            ShowHideCalulator(1);                            
+                        }
+                        else if (Mode == 2) {
+                            URL = "<%=Request.ApplicationPath %>/Utility/Editor.aspx?NodeID=" + d("<%= hdnNodeID.ClientID %>").value.split("#")[0] + "&UserID=" + d("<%= hdnNodeID.ClientID %>").value.split("#")[1] + "&CourseID=" + d("<%= hdnNodeID.ClientID %>").value.split("#")[2] + "&CourseName=" + d("<%= hdnNodeID.ClientID %>").value.split("#")[3] + "&CurrentNodeText=" + d("<%= hdnNodeID.ClientID %>").value.split("#")[4];
+                            Popup(540, 540, URL, 'Notes', true)
+                        }
+                    }
+                }
+            }
+            catch (ex) {
+            }
+            return false;
+        }
+
+        function ShowHide(IsChildSelected, NodeID, UserID, CourseID, CourseName, currentNodeText) {
+
+            if (UserType == "student" || UserType == "parent")
+                document.getElementById('dvClose').style.display = "none";
+            else
+                document.getElementById('dvClose').style.display = "block";
+            if (UserType == "hod") {
+                document.getElementById('dvBanner').style.display = "block";
+            }
+            if (IsChildSelected == 1) {
+                d("<%= imgbtnNotes.ClientID %>").style.display = "";
+                d("<%= hdnNodeID.ClientID %>").value = NodeID + "#" + UserID + "#" + CourseID + "#" + CourseName + "#" + currentNodeText;
+            }
+            else if (IsChildSelected == 0) {
+                d("<%= imgbtnNotes.ClientID %>").style.display = "none";
+                d("<%= hdnNodeID.ClientID %>").value = "";
+            }
+            if (getQueryString()["Mode"] == "preview")
+                d("<%= imgbtnNotes.ClientID %>").style.display = "none";
+        }
+
+
+        function ShowHideCalulator(mode) {
+            
+            if (mode == 0) {
+                d("calendarContainer").className = "dragContainer ProgreeHideImg";
+            }
+            else if (mode == 1) {
+                d("calendarContainer").className = "dragContainer ProgreeShowImg";
+            }            
+            return false;
+        }
+    </script>   
+</head>
+<body oncontextmenu="return false" onunload="closeandNavigate1()" class="login">
+    <form id="form1" runat="server">
+    <div class="bdy_outer">
+        <div id="container">
+            <div id="header" style="display: none">
+                <div class="fltlft">
+                    <img src="<%=Request.ApplicationPath %>/Images/login_logo.gif" alt="IIFL" width="174"
+                        height="54" /></div>
+                <div class="clrrt">
+                </div>                                
+            </div>
+            <div id="MessageHolder" class="FS_messageClosed">
+                <a id="MessageClose" href="javascript:messageCloseRef();">X</a><div id="lblmessage"
+                    class="FS_messageBoxInner">
+                </div>
+            </div>
+            <div class="bdy_topbg" style="display: none">
+            </div>
+            <div id="bodycontainer">
+                <input type="hidden" id="hdnclose" runat="server" value="0" />
+                <div class="subpg_ipd">
+                    <div class="HeaderLogo"></div>
+                    <div class="cpl_tbg" id="dvBanner"  style="display: none;">
+                        <div class="cpl_pghd">
+                            <label runat="server" id="lblCourseName">
+                            </label>
+                        </div>
+                        <div id="divTime" class="tlbr_tabs" style="display: none;">
+                            <ul>
+                                <li><a href="#"><span>
+                                    <%=objbasepage.Internationalization("TIMER")%></span></a></li></ul>
+                        </div>
+                        <div class="tbtn_are">
+                            <a id="liFiles" onclick="OpenPreferences('files')" style="display: none" href="#">
+                                <%--<img src="<%=Request.ApplicationPath %>/Images/spcr.gif" class="grp_btn_files" />--%>
+                             </a>
+                            <a onclick="OpenPreferences('notes')" id="liNotes" style="display: none" href="#">
+                                <%--<img src="<%=Request.ApplicationPath %>/Images/spcr.gif" class="bk_btn_notes" />--%>
+                             </a>
+                            <a id="liRelatedLinks" onclick="OpenPreferences('relatedlink')" style="display: none"
+                                href="#">
+                                <%--<img src="<%=Request.ApplicationPath %>/Images/spcr.gif" class="usr_btn_links" />--%>
+                            </a>
+                            <a id="liBookmark" style="display: none" onclick="OpenPreferences('bookmark')" href="#">
+                               <%-- <img src="<%=Request.ApplicationPath %>/Images/spcr.gif" class="bkmr_btn_books" /></a>
+                            <asp:ImageButton Visible="false" runat="server" ID="imgbtnCalculator" OnClientClick="javascript:return ShowApplications(1)"
+                                ImageUrl="~/Images/calculator.gif" Height="29px" Width="32px" />--%>
+                                <div style="display:none;">
+                            <asp:ImageButton runat="server" ID="imgbtnNotes" ImageUrl="~/Images/notes.gif" Height="29px"
+                                Width="32px" OnClientClick="javascript:return ShowApplications(2)" /></div>
+                            <asp:HiddenField runat="server" ID="hdnNodeID" />
+                            <a href="#" id="liCmail" style="display: none">
+                                <img src="<%=Request.ApplicationPath %>/Images/c_m_icn.gif" style="height: 29px;
+                                    width: 32px" id="imgCmail" alt="C-Mail" onclick="OpenPreferences('cmail')" />
+                                <span style="vertical-align: super;">
+                                    <%=objbasepage.Internationalization("CMAIL")%></span></a> <a href="#" id="liEmail"
+                                        style="display: none">
+                                        <img src="<%=Request.ApplicationPath %>/Images/e_m_icn.gif" style="height: 29px;
+                                            width: 32px" alt="E-Mail" id="imgEmail" onclick="OpenPreferences('email')" />
+                                        <span style="vertical-align: super;">
+                                            <%=objbasepage.Internationalization("EMAIL")%></span></a>
+                            <ul>
+                                <li class="selected" id="liBlog" style="display: none"><a href="#"><span>
+                                    <img src="<%=Request.ApplicationPath %>/Images/blog_icn.gif" class="imagebtn" style="height: 29px;
+                                        width: 32px" id="imgBlog" alt="Blog" onclick="OpenPreferences('blog')" /><br />
+                                    <%=objbasepage.Internationalization("BLOG")%></span></a></li>
+                                <li class="selected" id="liDF" style="display: none"><a href="#"><span>
+                                    <img id="imgDiscussionForum" class="imagebtn" style="height: 29px; width: 32px" src="<%=Request.ApplicationPath %>/Images/df_icn.gif"
+                                        alt='Discussion forum' onclick="OpenPreferences('discussionforum')" /><br />
+                                    <%=objbasepage.Internationalization("DISCUSSIONFORUM")%></span></a></li>
+                                <li class="selected" id="liPodcast" style="display: none"><a href="#"><span>
+                                    <img src="<%=Request.ApplicationPath %>/Images/pod_icn.gif" class="imagebtn" style="height: 29px;
+                                        width: 32px" id="imgPodcast" alt="Podcast" onclick="OpenPreferences('podcast')" /><br />
+                                    <%=objbasepage.Internationalization("PODCAST")%></span></a></li>
+                                <li class="selected" id="liRSS" style="display: none"><a href="#"><span>
+                                    <img src="<%=Request.ApplicationPath %>/Images/RSS_icn.gif" class="imagebtn" style="height: 29px;
+                                        width: 32px" id="imgRSS" alt="Rss Feeds" onclick="OpenPreferences('rss')" /><br />
+                                    <%=objbasepage.Internationalization("RSSFEEDS")%></span></a></li>
+                                <li class="selected" id="liWiki" style="display: none"><a href="#"><span>
+                                    <img src="<%=Request.ApplicationPath %>/Images/wiki_icn.gif" class="imagebtn" style="height: 29px;
+                                        width: 32px" id="imgWiki" alt="Wiki" onclick="OpenPreferences('wiki')" /><br />
+                                    <%=objbasepage.Internationalization("WIKI")%></span></a></li></ul>
+                        </div> 
+                        <div class="nav_rt">
+                            <span id="CountDownPanel" style="font-size: 2em"></span>
+                        </div>
+                        <div class="wlcm_area" onclick="closeandNavigate1()" id="dvClose">
+                           <%=objbasepage.Internationalization("CLOSE")%></div>
+                            <!--    <div id="liBookmark"class="bookmaks" onclick="OpenPreferences('bookmark')"><%=objbasepage.Internationalization("BOOKMARKS")%></div> -->
+                    </div>
+                    <div class="clearfloat">
+                    </div>
+                    <div class="cpl_cont">
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </div>
+                </div>
+            </div>
+            <div id="bodybottom" style="display: none">
+            </div>
+            <div id="footer">
+                <div class="fltlft">
+                    <%=objbasepage.Internationalization("EXCELSOFTTECHNOLOGIES")%></div>
+                <div class="fltrt">
+                    <a href="#">
+                        <%=objbasepage.Internationalization("TERMSOFUSE")%></a> | <a href="#"></a>
+                    <%=objbasepage.Internationalization("PRIVACYPOLICY")%>
+                    | <a href="#">
+                        <%=objbasepage.Internationalization("SITEMAP")%></a> | <a href="#">
+                            <%=objbasepage.Internationalization("CONTACTUS")%></a></div>
+            </div>
+           
+            <div class="clearfloat">
+            </div>
+        </div>
+         <div id="bodybottom"> </div>
+    </div>
+    <div id="calendarContainer" class="dragContainer ProgreeHideImg">
+        <div class="dragHeader">
+            <div align="center" style="width: 90%; height: 100%">
+                Calculator</div>
+            <div align="right" style="width: 10%">
+                <asp:Image runat="server" ID="imgCloseCalci" ImageUrl="~/Images/close.jpg" Style="cursor: pointer;"
+                    onclick="javascript:return ShowHideCalulator(0)" />
+            </div>
+        </div>
+        <div class="dragDetail">
+            <iframe id="frmEditNotes" frameborder="0" scrolling="no" height="240"
+                width="200" enableviewstate="false" />
+        </div>
+    </div>
+    </form>
+    <div id="modalHolderNL" class="window">
+    </div>
+    <script type="text/javascript" src="<%=Request.ApplicationPath %>/Scripts/CountDown.js"
+        language="javascript"></script>
+</body>
+</html>

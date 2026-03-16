@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+</head>
+<script type="text/javascript" src="Scripts/jquery.js" language="javascript"></script>
+<script type="text/javascript" src="Scripts/jquery.rightClick.js"></script>
+<script type="text/javascript">
+    try {
+        document.write("<frameset rows='*' cols='*' >");
+        //  alert(location.search.split('CURL=')[1]);
+        document.write("<frame id='contentFrame' frameBorder='0' src='" + location.search.split('CURL=')[1] + "' name='data' scrolling='AUTO' onload='load()'>");
+        document.write("</frameset>");
+        //alert("In try");
+    }
+    catch (e) { alert(e); }
+
+    function load() {
+        if (navigator.userAgent.indexOf("Safari") >= 0) {
+            Document_type = $("#contentFrame")[0].contentDocument;
+            disableRightClick()
+        }
+        else if (navigator.userAgent.indexOf("Firefox") >= 0) {
+            Document_type = $("#contentFrame")[0].contentDocument;
+            disableRightClick()
+        }
+        else { Document_type = window.frames['contentFrame'].document; disableRightClick() }
+    }
+
+    function disableRightClick() { $(Document_type).rightMouseDown(function (e) { if (e.srcElement.tagName == "IMG") { alert(clickmessage); return false } alert(clickmessage1) }); $(Document_type).rightClick(function (e) { if (e.srcElement.tagName == "IMG") { return false } }); $(Document_type).rightMouseUp(function (e) { if (e.srcElement.tagName == "IMG") { alert("Capture right mouseup"); return false } alert(clickmessage1) }); $(Document_type).noContext() }
+    function getCultureKey() {
+        if (parent) {
+            return parent.getCultureKey()
+        }
+    }
+
+    function resizemainFirefoxIframe(variableheight) {
+
+        try {
+            var DivrelativeHeight = 25;
+
+            if (parent.parent.document.getElementById('UnitIframe')) {
+                parent.parent.document.getElementById('UnitIframe').style.height = parseInt(variableheight) + 135 + 'px';
+                parent.parent.document.getElementById('UnitIframe').height = parseInt(variableheight) + 135;
+            }
+            if (parent.parent.document.getElementById('iframe')) {
+                parent.parent.document.getElementById('iframe').style.height = parseInt(variableheight) + 75 + 'px';
+
+                parent.parent.document.getElementById('iframe').height = parseInt(variableheight) + 75;
+            }
+            if (parent.document.getElementById('testContent')) {
+                parent.document.getElementById('testContent').style.height = parseInt(variableheight) + DivrelativeHeight + 'px';
+
+                parent.document.getElementById('testContent').height = parseInt(variableheight) + DivrelativeHeight
+            }
+            if (document.getElementById('data')) {
+                document.getElementById('data').style.height = parseInt(variableheight) + DivrelativeHeight + 'px';
+
+                document.getElementById('data').height = parseInt(variableheight) + DivrelativeHeight
+            }
+        }
+        catch (ex) {
+            //alert(ex)
+        }
+
+    }
+
+
+    function resizemainIframeClass() { this.resizemainFirefoxIframe = resizemainFirefoxIframe }
+
+
+    function resizemainIframeFirefoxClass() { this.resizemainFirefoxIframe = resizemainFirefoxIframe }
+
+    try { (navigator.appName == "Netscape") ? parent.top.resize = new resizemainIframeFirefoxClass() : window.top.resize = new resizemainIframeFirefoxClass() }
+    catch (ex) { }
+
+</script>
+</html>

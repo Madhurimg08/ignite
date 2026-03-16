@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Media Player</title>
+    <script language="javascript" type="text/javascript" src="http://localhost/K12SarasCourseplayer/Scripts/jquery.js"></script>
+    <script type="text/javascript" src="http://localhost/K12SarasCourseplayer/Scripts/jquery.media.js"></script>
+    <style type="text/css">
+        div.media
+        {
+            vertical-align: middle;
+            text-align: center;
+        }
+    </style>
+    <script type="text/javascript">
+        function LearningObject(AssetType, AssetName, AssetSubType, AssetLink, Class, Subject, Program, Module, Course, Unit, AssetId, ClassId, SubjectId, AssetTypeId, AssetSubTypeId, OrganizationName, IsTest) {
+            this.AssetType = AssetType; this.AssetName = AssetName; this.AssetSubType = AssetSubType; this.AssetLink = AssetLink; this.Class = Class; this.Subject = Subject; this.Program = Program; this.Module = Module;
+            this.Course = Course; this.Unit = Unit;
+            this.AssetId = AssetId; this.ClassId = ClassId; this.SubjectId = SubjectId; this.AssetTypeId = AssetTypeId; this.AssetSubTypeId = AssetSubTypeId; this.OrganizationName = OrganizationName; this.IsTest = IsTest;
+        }
+        var lasbrowsedResource;
+        $(document).ready(function () {
+            try {
+                var Url = "";
+                try {
+                    var audiourl = document.URL.split('?');
+                    Url = audiourl[1];
+                }
+                catch (e) { }
+                if (Url.indexOf(".flv") > 0 || Url.indexOf(".mp3") > 0)
+                    document.getElementById("ancFlvMedia").href = "http://localhost/K12SarasCourseplayer/Flash/mediaplayer.swf?file=" + Url;
+                else
+                    document.getElementById("ancFlvMedia").href = Url;
+                if (Url.indexOf(".mp3") > 0 || Url.indexOf(".rm") > 0 || Url.indexOf(".wma") > 0)
+                    $('a.media').media({ width: 600, height: 420 });
+                else
+                   // $('a.media').media({ width: 600, height: 450 });
+                    $('a.media').media({ width: 800, height: 650 });
+                if (qs("assetid") != '' && qs("assetname") != '') {
+                    lasbrowsedResource = new LearningObject();
+                    lasbrowsedResource.AssetId = qs("assetid");
+                    lasbrowsedResource.AssetName = qs("assetname");
+                }
+            }
+            catch (ex) { }
+        });
+        function qs(search_for) {
+            var query = window.location.search.substring(1);
+            var parms = query.split('&');
+            for (var i = 0; i < parms.length; i++) {
+                var pos = parms[i].indexOf('=');
+                if (pos > 0 && search_for == parms[i].substring(0, pos)) {
+                    return parms[i].substring(pos + 1)
+                }
+            }
+            return ""
+        }
+
+        function FillLearningObject(e) {
+            var t = JSON.stringify({
+                objLO: e
+            });
+            $.ajax({
+                url: "../K12Saras/School/Default.aspx/GenerateLOTags",
+                data: t,
+                type: "POST",
+                dataType: "json",
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                success: function (e) {
+                    try {
+                    } catch (e) { }
+                },
+                error: function (e, t, n) { }
+            })
+        }
+        function FunctionCall() {
+            if (lasbrowsedResource != null && lasbrowsedResource != undefined) {
+                lasbrowsedResource.IsTest = 2;
+                FillLearningObject(lasbrowsedResource);
+            }
+        }
+    </script>
+</head>
+<body onunload="return FunctionCall();">
+    <center>
+        <a href="#" class="media" id="ancFlvMedia"></a>
+    </center>
+</body>
+</html>

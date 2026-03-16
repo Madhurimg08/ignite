@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<DataElements>
+	<DataElement Name="cmi._version" DataType="String" Access="Read" Value="1.0" />
+	<DataElement Name="cmi.comments_from_learner._children" DataType="characterstring" Access="Read" Value="comment,location,date_time" />
+	<DataElement Name="cmi.comments_from_learner._count" DataType="Non-negative integer" Access="Read" Value="0" />
+	<DataElement Name="cmi.comments_from_learner.n.comment" DataType="localized_string_type" Access="ReadWrite"  />
+	<DataElement Name="cmi.comments_from_learner.n.location" DataType="characterstring" Access="ReadWrite"  />
+	<DataElement Name="cmi.comments_from_learner.n.date_time" DataType="time(second,10,2)" Access="ReadWrite"  />
+	<DataElement Name="cmi.comments_from_lms._children" DataType="characterstring" Access="Read" Value="comment,location,date_time" />
+	<DataElement Name="cmi.comments_from_lms._count" DataType="Non-negative integer" Access="Read" Value="0" />
+	<DataElement Name="cmi.comments_from_lms.n.comment" DataType="localized_string_type" Access="Read"  />
+	<DataElement Name="cmi.comments_from_lms.n.location" DataType="characterstring" Access="Read"  />
+	<DataElement Name="cmi.comments_from_lms.n.date_time" DataType="time(second,10,2)" Access="Read"  />
+	<DataElement Name="cmi.completion_status" DataType="state(completed,incomplete,not_attempted,unknown)" Access="ReadWrite" Value="unknown" />
+	<DataElement Name="cmi.completion_threshold" DataType="real(10,7) range (0..1)" Access="Read"  />
+	<DataElement Name="cmi.credit" DataType="state" Access="Read" Value="credit" />
+	<DataElement Name="cmi.entry" DataType="state(ab_initio,resume,_nil_)" Access="Read" Value="ab-initio" />
+	<DataElement Name="cmi.exit" DataType="state(timeout,suspend,logout,normal,_nil_)" Access="Write" />
+	<DataElement Name="cmi.interactions._children" DataType="characterstring" Access="Read" Value="id,type,objectives,timestamp,correct_responses,weighting,learner_response,result,latency,description" />
+	<DataElement Name="cmi.interactions._count" DataType="Non-negative integer" Access="Read" Value="0" />
+	<DataElement Name="cmi.interactions.n.id" DataType="long_identifier_type" Access="ReadWrite"  />
+	<DataElement Name="cmi.interactions.n.type" DataType="state(true-false,choice,fill-in,long-fill-in,matching,performance,sequencing,likert,numeric,other)" Access="ReadWrite"  />
+	<DataElement Name="cmi.interactions.n.objectives._count" DataType="state" Access="Read" Value="0" />
+	<DataElement Name="cmi.interactions.n.objectives.n.id" DataType="long_identifier_type" Access="ReadWrite"  Dependency="cmi.interactions.n.id" />
+	<DataElement Name="cmi.interactions.n.timestamp" DataType="time(second,10,2)" Access="ReadWrite"  Dependency="cmi.interactions.n.id" />
+	<DataElement Name="cmi.interactions.n.correct_responses._count" DataType="Non-negative integer" Access="Read" Value="0" />
+	<DataElement Name="cmi.interactions.n.correct_responses.n.pattern" DataType="correct_pattern" Access="ReadWrite" Value="true-false,choice,fill-in,long-fill-in,likert,matching,performance,sequencing,numeric,other" Dependency="cmi.interactions.n.id,cmi.interactions.n.type" />
+	<DataElement Name="cmi.interactions.n.weighting" DataType="real(10,7)" Access="ReadWrite"  Dependency="cmi.interactions.n.id" />
+	<DataElement Name="cmi.interactions.n.learner_response" DataType="learner_pattern" Access="ReadWrite" Value="true-false,choice,fill-in,long-fill-in,likert,matching,performance,sequencing,numeric,other" Dependency="cmi.interactions.n.id,cmi.interactions.n.type" />
+	<DataElement Name="cmi.interactions.n.result" DataType="state(correct,wrong,unanticipated,neutral,real(10,7))" Access="ReadWrite"  Dependency="cmi.interactions.n.id" />
+	<DataElement Name="cmi.interactions.n.latency" DataType="timeinterval(second,10,2)" Access="ReadWrite"  Dependency="cmi.interactions.n.id" />
+	<DataElement Name="cmi.interactions.n.description" DataType="localized_string_type" Access="ReadWrite"  Dependency="cmi.interactions.n.id" />
+	<DataElement Name="cmi.launch_data" DataType="characterstring" Access="Read"  />
+	<DataElement Name="cmi.learner_id" DataType="long_identifier_type" Access="Read" Value="6" />
+	<DataElement Name="cmi.learner_name" DataType="localized_string_type" Access="Read" Value="admin" />
+	<DataElement Name="cmi.learner_preference._children" DataType="characterstring" Access="Read" Value="audio_level,language,delivery_speed,audio_captioning" />
+	<DataElement Name="cmi.learner_preference.audio_level" DataType="real(10,7) range(0..*)" Access="ReadWrite" Value="0" />
+	<DataElement Name="cmi.learner_preference.language" DataType="language_type" Access="ReadWrite" Value=""/>
+	<DataElement Name="cmi.learner_preference.delivery_speed" DataType="real(10,7) range(0..*)" Access="ReadWrite" Value="1" />
+	<DataElement Name="cmi.learner_preference.audio_captioning" DataType="state(-1,0,1)" Access="ReadWrite" Value="0" />
+	<DataElement Name="cmi.location" DataType="characterstring" Access="ReadWrite"  />
+	<DataElement Name="cmi.max_time_allowed" DataType="timeinterval(second,10,2)" Access="Read"  />
+	<DataElement Name="cmi.mode" DataType="state" Access="Read" Value="normal" />
+	<DataElement Name="cmi.objectives._children" DataType="characterstring" Access="Read" Value="id,score,success_status,completion_status,description" />
+	<DataElement Name="cmi.objectives._count" DataType="Non-negative integer" Access="Read" Value="0" />
+	<DataElement Name="cmi.objectives.n.id" DataType="long_identifier_type" Access="ReadWrite"  />
+	<DataElement Name="cmi.objectives.n.score._children" DataType="characterstring" Access="Read" Value="scaled,raw,min,max" />
+	<DataElement Name="cmi.objectives.n.score.scaled" DataType="real(10,7) range(-1..1)" Access="ReadWrite"  Dependency="cmi.objectives.n.id" />
+	<DataElement Name="cmi.objectives.n.score.raw" DataType="real(10,7)" Access="ReadWrite"  Dependency="cmi.objectives.n.id" />
+	<DataElement Name="cmi.objectives.n.score.min" DataType="real(10,7)" Access="ReadWrite"  Dependency="cmi.objectives.n.id" />
+	<DataElement Name="cmi.objectives.n.score.max" DataType="real(10,7)" Access="ReadWrite"  Dependency="cmi.objectives.n.id" />
+	<DataElement Name="cmi.objectives.n.success_status" DataType="state(passed,failed,unknown)" Access="ReadWrite" Value="unknown" Dependency="cmi.objectives.n.id" />
+	<DataElement Name="cmi.objectives.n.completion_status" DataType="state(completed,incomplete,not_attempted,unknown)" Access="ReadWrite" Value="unknown" Dependency="cmi.objectives.n.id" />
+	<DataElement Name="cmi.objectives.n.description" DataType="localized_string_type" Access="ReadWrite"  Dependency="cmi.objectives.n.id" />
+	<DataElement Name="cmi.progress_measure" DataType="real(10,7) range(0..1)" Access="ReadWrite"  />
+	<DataElement Name="cmi.scaled_passing_score" DataType="real(10,7) range(-1..1)" Access="Read"  />
+	<DataElement Name="cmi.score._children" DataType="characterstring" Access="Read" Value="scaled,raw,min,max" />
+	<DataElement Name="cmi.score.scaled" DataType="real(10,7) range(-1..1)" Access="ReadWrite"  />
+	<DataElement Name="cmi.score.raw" DataType="real(10,7)" Access="ReadWrite"  />
+	<DataElement Name="cmi.score.max" DataType="real(10,7)" Access="ReadWrite"  />
+	<DataElement Name="cmi.score.min" DataType="real(10,7)" Access="ReadWrite"  />
+	<DataElement Name="cmi.session_time" DataType="timeinterval(second,10,2)" Access="Write"  />
+	<DataElement Name="cmi.success_status" DataType="state(passed,failed,unknown)" Access="ReadWrite" Value="unknown" />
+	<DataElement Name="cmi.suspend_data" DataType="characterstring" Access="ReadWrite"  />
+	<DataElement Name="cmi.time_limit_action" DataType="state" Access="Read"  />
+	<DataElement Name="cmi.total_time" DataType="timeinterval(second,10,2)" Access="Read" Value="PT0H0M0S" />
+	<DataElement Name="adl.nav.request" DataType="characterstring" Access="ReadWrite" Value="_none_" />
+	<DataElement Name="adl.nav.request_valid.continue" DataType="state" Access="Read" Value="unknown" />
+	<DataElement Name="adl.nav.request_valid.previous" DataType="state" Access="Read" Value="unknown" />
+	
+</DataElements>

@@ -1,0 +1,203 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Untitled Page</title>
+    <style type="text/css">
+        #container
+        {
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+        }
+    </style>
+    <script type="text/javascript" src="Scripts/jquery.min.js" language="javascript"></script>
+    <script src="Scripts/jquery-migrate-1.0.0.js" type="text/javascript" />
+    <script language="javascript" type="text/javascript" src="Scripts/pdf.worker.js"></script>
+    <script language="javascript" type="text/javascript" src="Scripts/pdf.js"></script>
+    <style>
+        .pt-arrow
+        {
+            background: url('Images/Blue/nw-ds-sprite.png') no-repeat scroll 0px -96px transparent;
+            text-indent: -35px;
+        }
+        
+        .pl-arrow, .pt-arrow
+        {
+            width: 18px;
+            height: 18px;
+            margin-top: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .pl-arrow
+        {
+            background: url('Images/Blue/nw-ds-sprite.png') no-repeat scroll 0px -58px transparent;
+            text-indent: 23px;
+        }
+        .page_index
+        {
+            min-width: 54px;
+            height: 18px;
+            float: left;
+            margin-right: 60px;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            padding-top: 4px;
+            color: #e2e5ea;
+        }
+        
+        .page_index1
+        {
+            min-width: 54px;
+            height: 18px;
+            float: left;
+            border: 1px solid #ccc;
+            margin-right: -6px;
+            padding: 5px;
+            font-size: 16px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        
+        .fltleft
+        {
+            float: left;
+        }
+        .btn_go
+        {
+            float: left;
+            margin-left: 10px;
+            background: #2E5C9D;
+            padding: 7px 5px;
+            color: #fff;
+            border: beige;
+            width: 50px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div id="dvNavigations" style="display: none;">
+        <div style="margin-bottom: 20px; margin-left: 218px">
+            <div class="fltleft" style="width: 93px;">
+                <div class="pl-arrow " onclick="javascript:return clickBack();" title="Previous"
+                    style="color: White">
+                    Previous
+                </div>
+            </div>
+            <div id="pageIndex" class="page_index">
+                0/0</div>
+            <div class="fltleft " style="width: 42px;">
+                <div class="pt-arrow " onclick="javascript:return clickNext();" title="Next" style="color: White">
+                    Next
+                </div>
+            </div>
+            <div style="width: 200px; float: left; margin-bottom: 15px;">
+                <input type="text" id="txtNum" style="width: 100px; float: left" class="page_index1" />
+                <button onclick="GoToPage()" class="btn_go" id="btngo">
+                    GO</button>
+            </div>
+            <div style="clear: both">
+            </div>
+        </div>
+        <div style="clear: both">
+        </div>
+        <div style="">
+            <canvas id="the_canvas" style="border: 1px solid black; margin-left: 90px;" />
+        </div>
+    </div>
+</body>
+<script>
+    var pageIndex = 1;
+    var pdfObj;
+    var totalPages = 0;
+    $(document).ready(function () {
+        var url = window.parent.$('#hdnUrl').val();
+        if (url != '' || url != undefined) {
+            $("#txtNum").keypress(function (e) {
+                if (e.which == 13) {
+                    $('#btngo').click();
+                }
+                else {
+                    var verified = (e.which == 8 || e.which == undefined || e.which == 0) ? null : String.fromCharCode(e.which).match(/[^0-9]/);
+                    if (verified) { e.preventDefault(); }
+                }
+            });
+            PDFJS.disableWorker = true;
+            PDFJS.getDocument(url).then(function getPdfHelloWorld(pdf) {
+                totalPages = (pdf.numPages);
+                if (totalPages > 1) {
+                    $('#dvNavigations').css('display', 'block');
+                }
+                $("#pageIndex").text(pageIndex + "/" + totalPages);
+                pdfObj = pdf;
+                navigatePdfPage(pageIndex);
+            });
+        }
+    });
+
+    function clickBack(value) {
+        $('#txtNum').val('');
+        if (pageIndex <= 1) {
+            return;
+        }
+        --pageIndex;
+        $("#pageIndex").text(pageIndex + "/" + totalPages);
+        navigatePdfPage(pageIndex);
+    }
+
+    function clickNext(value) {
+        $('#txtNum').val('');
+        if (pageIndex >= totalPages) {
+            return;
+        }
+        ++pageIndex;
+        $("#pageIndex").text(pageIndex + "/" + totalPages);
+        navigatePdfPage(pageIndex);
+    }
+
+    function navigatePdfPage(pageNumber) {
+        pdfObj.getPage(pageNumber).then(function getPageHelloWorld(page) {
+            var scale = 1.5;
+            var viewport = page.getViewport(scale);
+            var viewport = page.getViewport(1);
+            var height1 = viewport.height + 10;
+            //
+            // Prepare canvas using PDF page dimensions
+            //
+            var canvas = document.getElementById('the_canvas');
+            var context = canvas.getContext('2d');
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+            //
+            // Render PDF page into canvas context
+            //
+            var renderContext = {
+                canvasContext: context,
+                viewport: viewport
+            };
+            page.render(renderContext);
+        });
+    }
+
+    function GoToPage() {
+        var pagenumvalue = $('#txtNum').val();
+        if (pagenumvalue != '') {
+            if (pagenumvalue <= 0 || pagenumvalue > totalPages) {
+                alert('Invalid page number.');
+            }
+            else {
+                pageIndex = parseInt($('#txtNum').val());
+                $("#pageIndex").text(pageIndex + "/" + totalPages);
+                navigatePdfPage(pageIndex);
+            }
+        }
+        else {
+            alert('Please enter page number to navigate.');
+        }
+    }
+</script>
+</html>

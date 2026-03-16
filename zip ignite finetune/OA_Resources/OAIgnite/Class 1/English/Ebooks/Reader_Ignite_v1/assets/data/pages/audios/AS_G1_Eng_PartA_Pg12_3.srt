@@ -1,0 +1,11 @@
+﻿1
+00:00:00,413 --> 00:00:01,333
+Glossary
+
+2
+00:00:02,126 --> 00:00:09,313
+fog a thick cloud of 
+very small drops 
+of water in the air 
+close to the land
+

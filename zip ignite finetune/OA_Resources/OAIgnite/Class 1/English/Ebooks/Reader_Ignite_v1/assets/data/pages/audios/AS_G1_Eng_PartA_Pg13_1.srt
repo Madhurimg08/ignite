@@ -1,0 +1,16 @@
+﻿1
+00:00:00,159 --> 00:00:03,320
+Look at the sun and the bug.
+
+2
+00:00:03,845 --> 00:00:06,620
+The bug is enjoying the sun.
+
+3
+00:00:07,286 --> 00:00:10,106
+The bug is snug on a rug.
+
+4
+00:00:10,640 --> 00:00:13,946
+The sun, too, is having fun
+

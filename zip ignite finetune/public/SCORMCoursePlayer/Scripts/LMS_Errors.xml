@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+
+<ROOT>
+	<LMSError ID="0">No error</LMSError>
+	<LMSError ID="101">General Exception</LMSError>
+	<LMSError ID="201">Invalid argument error</LMSError>
+	<LMSError ID="202">Element cannot have children</LMSError>
+	<LMSError ID="203">Element not an array. Cannot have a count</LMSError>
+	<LMSError ID="205">Incorrect datatype</LMSError>
+	<LMSError ID="206">Invalid set value</LMSError>
+	<LMSError ID="301">Not initialized</LMSError>
+	<LMSError ID="401">Not implemented error</LMSError>
+	<LMSError ID="402">Invalid set value, element is a keyword</LMSError>
+	<LMSError ID="403">Element is read only</LMSError>
+	<LMSError ID="404">Element is write only</LMSError>
+	<LMSError ID="405">Incorrect Data Type</LMSError>
+</ROOT>
+

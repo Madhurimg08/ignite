@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<LMSDataModel><DataElement Name="cmi.core._children" Value="student_id, student_name, lesson_location, credit, lesson_status, entry, score, total_time, lesson_mode,exit, session_time" IsKeyWord="True" DataType="CMIString255" Accessibility="ReadOnly" Scope="Global" /><DataElement Name="cmi.core.student_id" IsKeyWord="False" DataType="CMIIdentifier" Accessibility="ReadOnly" Scope="Global" Value="" /><DataElement Name="cmi.core.student_name" IsKeyWord="False" DataType="CMIString255" Accessibility="ReadOnly" Scope="Global" Value="" />
+<DataElement Name="cmi.core.lesson_location" IsKeyWord="False" DataType="CMIString255" Accessibility="ReadWrite" DefaultValue="" Scope="SCO"/><DataElement Name="cmi.core.credit" IsKeyWord="False" DataType="CMIVocabulary" Accessibility="ReadOnly" DefaultValue="credit" Scope="SCO"><Vocabulary>credit</Vocabulary><Vocabulary>no credit</Vocabulary></DataElement>
+<DataElement Name="cmi.core.lesson_status" IsKeyWord="False" DataType="CMIVocabulary" Accessibility="ReadWrite" Scope="SCO" DefaultValue=""><Vocabulary>passed</Vocabulary><Vocabulary>completed</Vocabulary><Vocabulary>failed</Vocabulary><Vocabulary>incomplete</Vocabulary><Vocabulary>browsed</Vocabulary><Vocabulary>not attempted</Vocabulary></DataElement>
+<DataElement Name="cmi.core.entry" IsKeyWord="False" DataType="CMIVocabulary" Accessibility="ReadOnly"><Vocabulary>ab-initio</Vocabulary><Vocabulary>resume</Vocabulary><Vocabulary></Vocabulary></DataElement><DataElement Name="cmi.core.score._children" Scope="Global" Value="raw,min,max" IsKeyWord="True" DataType="CMIString255" Accessibility="ReadOnly" />
+<DataElement Name="cmi.core.score.raw" IsKeyWord="False" DataType="CMIDecimal/CMIBlank" Accessibility="ReadWrite" DefaultValue="" Scope="SCO" />
+<DataElement Name="cmi.core.score.max" IsKeyWord="False" DataType="CMIDecimal/CMIBlank" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.core.score.min" IsKeyWord="False" DataType="CMIDecimal/CMIBlank" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.core.total_time" IsKeyWord="False" DataType="CMITimeSpan" Accessibility="ReadOnly" DefaultValue="00:00:00.00" Scope="SCO"/>
+<DataElement Name="cmi.core.lesson_mode" IsKeyWord="False" DataType="CMIVocabulary" Accessibility="ReadOnly" DefaultValue="normal" Scope="SCO"><Vocabulary>browse</Vocabulary><Vocabulary>normal</Vocabulary><Vocabulary>review</Vocabulary></DataElement>
+<DataElement Name="cmi.core.exit" IsKeyWord="False" DataType="CMIVocabulary" Accessibility="WriteOnly"><Vocabulary>time-out</Vocabulary><Vocabulary>suspend</Vocabulary><Vocabulary>logout</Vocabulary><Vocabulary></Vocabulary></DataElement>
+<DataElement Name="cmi.core.session_time" IsKeyWord="False" DataType="CMITimeSpan" Accessibility="WriteOnly" />
+<DataElement Name="cmi.suspend_data" IsKeyWord="False" DataType="CMIString4096" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.launch_data" IsKeyWord="False" DataType="CMIString4096" Accessibility="ReadOnly" DefaultValue="" Scope="SCO"/>
+<DataElement Name="cmi.comments" IsKeyWord="False" DataType="CMIString4096" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.comments_from_lms" IsKeyWord="False" DataType="CMIString4096" Accessibility="ReadOnly" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.objectives._children" IsKeyWord="True" DataType="CMIString255" Accessibility="ReadOnly" Scope="Global" Value="id, score, status"/>
+<DataElement Name="cmi.objectives._count" IsKeyWord="True" DataType="CMIInteger" Accessibility="ReadOnly" Scope="SCO" DefaultValue="0" />
+<DataElement Name="cmi.objectives.n.id" IsKeyWord="False" DataType="CMIIdentifier" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.objectives.n.score._children" IsKeyWord="True" DataType="CMIString255" Accessibility="ReadOnly" Scope="Global" Value="raw, min, max" />
+<DataElement Name="cmi.objectives.n.score.raw" IsKeyWord="False" DataType="CMIDecimal/CMIBlank" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.objectives.n.score.max" IsKeyWord="False" DataType="CMIDecimal/CMIBlank" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.objectives.n.score.min" IsKeyWord="False" DataType="CMIDecimal/CMIBlank" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.objectives.n.status" IsKeyWord="False" DataType="CMIVocabulary" Accessibility="ReadWrite" Scope="SCO" DefaultValue=""><Vocabulary>passed</Vocabulary><Vocabulary>completed</Vocabulary><Vocabulary>failed</Vocabulary><Vocabulary>incomplete</Vocabulary><Vocabulary>browsed</Vocabulary><Vocabulary>not attempted</Vocabulary></DataElement><DataElement Name="cmi.student_data._children" IsKeyWord="True" DataType="CMIString255" Accessibility="ReadOnly" Scope="Global" Value="mastery_score, max_time_allowed, time_limit_action" />
+<DataElement Name="cmi.student_data.mastery_score" IsKeyWord="False" DataType="CMIDecimal" Accessibility="ReadOnly" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.student_data.max_time_allowed" IsKeyWord="False" DataType="CMITimeSpan" Accessibility="ReadOnly" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.student_data.time_limit_action" IsKeyWord="False" DataType="CMIVocabulary" Accessibility="ReadOnly" Scope="SCO" DefaultValue=""><Vocabulary>exit,message</Vocabulary><Vocabulary>exit,no message</Vocabulary><Vocabulary>continue,message</Vocabulary><Vocabulary>continue,no message</Vocabulary></DataElement>
+<DataElement Name="cmi.student_preference._children" IsKeyWord="True" DataType="CMIString255" Accessibility="ReadOnly" Value="audio, language, speed, text" Scope="Global"/>
+<DataElement Name="cmi.student_preference.audio" IsKeyWord="False" DataType="CMISInteger" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.student_preference.language" IsKeyWord="False" DataType="CMIString255" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.student_preference.speed" IsKeyWord="False" DataType="CMISInteger" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.student_preference.text" IsKeyWord="False" DataType="CMISInteger" Accessibility="ReadWrite" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.interactions._children" IsKeyWord="True" DataType="CMIString255" Accessibility="ReadOnly" Scope="Global" Value="id, objectives, time, type, correct_response, weighting, student_response, result, latency" />
+<DataElement Name="cmi.interactions._count" IsKeyWord="True" DataType="CMIInteger" Accessibility="ReadOnly" Scope="SCO" DefaultValue="0" />
+<DataElement Name="cmi.interactions.n.id" IsKeyWord="False" DataType="CMIIdentifier" Accessibility="WriteOnly" Scope="SCO" DefaultValue=""/>
+<DataElement Name="cmi.interactions.n.objectives._count" IsKeyWord="True" DataType="CMIInteger" Accessibility="ReadOnly" Scope="SCO" DefaultValue="0" />
+<DataElement Name="cmi.interactions.n.objectives.n.id" IsKeyWord="False" DataType="CMIIdentifier" Accessibility="WriteOnly" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.interactions.n.time" IsKeyWord="False" DataType="CMITime" Accessibility="WriteOnly" Scope="SCO" DefaultValue=""/>
+<DataElement Name="cmi.interactions.n.type" IsKeyWord="False" DataType="CMIVocabulary" Accessibility="WriteOnly" Scope="SCO" DefaultValue=""><Vocabulary>true-false</Vocabulary><Vocabulary>choice</Vocabulary><Vocabulary>fill-in</Vocabulary><Vocabulary>matching</Vocabulary><Vocabulary>performance</Vocabulary><Vocabulary>sequencing</Vocabulary><Vocabulary>likert</Vocabulary><Vocabulary>numeric</Vocabulary></DataElement>
+<DataElement Name="cmi.interactions.n.correct_responses._count" IsKeyWord="True" DataType="CMIInteger" Accessibility="ReadOnly" Scope="SCO" DefaultValue="0"/>
+<DataElement Name="cmi.interactions.n.correct_responses.n.pattern" IsKeyWord="False" DataType="CMIFeedBack" Accessibility="WriteOnly" />
+<DataElement Name="cmi.interactions.n.weighting" IsKeyWord="False" DataType="CMIDecimal" Accessibility="WriteOnly" Scope="SCO" DefaultValue="" />
+<DataElement Name="cmi.interactions.n.student_response" IsKeyWord="False" DataType="CMIFeedBack" Accessibility="WriteOnly" />
+<DataElement Name="cmi.interactions.n.result" IsKeyWord="False" DataType="CMIVocabulary" Accessibility="WriteOnly" Scope="SCO" DefaultValue="" ><Vocabulary>correct</Vocabulary><Vocabulary>wrong</Vocabulary><Vocabulary>unanticipated</Vocabulary><Vocabulary>neutral</Vocabulary><Vocabulary>x.x</Vocabulary></DataElement>
+<DataElement Name="cmi.interactions.n.latency" IsKeyWord="False" DataType="CMITimeSpan" Accessibility="WriteOnly" Scope="SCO" DefaultValue="" /></LMSDataModel>

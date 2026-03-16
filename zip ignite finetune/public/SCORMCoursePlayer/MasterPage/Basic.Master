@@ -1,0 +1,61 @@
+<%@ Master Language="C#" AutoEventWireup="true" Codebehind="Basic.master.cs" Inherits="CoursePlayer.MasterPage.Basic" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>SARAS - Course Player</title>
+    <link rel="stylesheet" type="text/css" href="../Styles/Basic.css" />
+    <link rel="stylesheet" type="text/css" href="../source/tree_component.css" />
+</head>
+<body onunload="CommitPreviousStatus()">
+    <form id="form1" runat="server">
+        <div>
+            <div id="MessageHolder" class="FS_messageClosed"><a id="MessageClose" href="javascript:messageCloseRef();">X</a><div id="lblmessage"></div></div>
+            <div>
+                <div style="padding: 2px">
+                    <div style="width: 357px; height: 51px; float: left;"></div>
+                    <div id="divTopic" style="float: left; width: 200px; padding-left: 5px;">Topic references</div>
+                    <div id="divTime" style="float: right; width: 100px;">Time remaining</div>
+                    <div id="divActivity" style="float: right; width: 170px;">Activity</div>
+                    <div id="divMail">Send Mail</div>
+                </div>
+                <div style="padding: 2px">
+                    <div style="float: right; width: 20px;"><img style="cursor: pointer;" title="Close" src='<%=Request.ApplicationPath %>/Images/close_btn.gif' alt="Close" onclick="closeandNavigate()" /></div>
+                    <div style="float: left; width: 200px; padding-left: 5px;">
+                      <img style="cursor: pointer; display: none;" src='<%=Request.ApplicationPath %>/Images/ref_icn.gif' alt="Reference" title="Reference" id="liFiles" onclick="OpenPreferences('files')" />
+                        <img style="cursor: pointer; display: none;" src='<%=Request.ApplicationPath %>/Images/crs_instr_note_icn.gif' alt="Course Instructor Notes" title="Course Instructor Notes" id="liNotes" onclick="OpenPreferences('notes')" />
+                        <img style="cursor: pointer; display: none;" src='<%=Request.ApplicationPath %>/Images/rel_link_icn.gif' alt="Related Link" title="Related Link" id="liRelatedLinks" onclick="OpenPreferences('relatedlink')" />
+                        <img style="cursor: pointer; display: none;" src='<%=Request.ApplicationPath %>/Images/bkmrk_icn.gif' alt="Bookmark" title="Bookmark" id="liBookmark" onclick="OpenPreferences('bookmark')" /> 
+                    </div>
+                    <div style="float: right; width: 65px;padding:4px"><span id="CountDownPanel"></span></div>
+                    <div style="float: right; width: 170px;padding:3px">
+                        <img style="cursor: pointer; display: none;float:left;" src='<%=Request.ApplicationPath %>/Images/icn_blog.gif' alt="Blog" title="Blog" id="liBlog" onclick="OpenPreferences('blog')" />
+                        <img style="cursor: pointer; display: none;float:left;" src='<%=Request.ApplicationPath %>/Images/icn_discussionforum.gif' alt="Discussion Forum" title="Discussion Forum" id="liDF" onclick="OpenPreferences('discussionforum')" />
+                        <img style="cursor: pointer; display: none;float:left;" src='<%=Request.ApplicationPath %>/Images/icn_podcost.gif' alt="Podcast" title="Podcast" id="liPodcast" onclick="OpenPreferences('podcast')" />
+                        <img style="cursor: pointer; display: none;float:left;" src='<%=Request.ApplicationPath %>/Images/icn_rss.gif' alt="RSS" title="RSS" id="liRSS" onclick="OpenPreferences('rss')" />
+                        <img style="cursor: pointer; display: none;" src='<%=Request.ApplicationPath %>/Images/icn_wiki.gif' alt="Wiki" title="Wiki" id="liWiki" onclick="OpenPreferences('wiki')" />
+                    </div>
+                    <div>
+                        <img style="cursor: pointer;float:left;" src='<%=Request.ApplicationPath %>/Images/Eml.gif' title="Email" alt="Email" id="liEmail" onclick="OpenPreferences('email')" />
+                        <img style="cursor: pointer" src='<%=Request.ApplicationPath %>/Images/Cml.gif' title="Cmail" alt="Cmail" id="liCmail" onclick="OpenPreferences('cmail')" />
+                    </div>
+                </div>
+            </div>
+            <div style="height: 5px; width: 100%; background-color: #D1E6FA;"></div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+
+    <script type="text/javascript" src="<%=Request.ApplicationPath %>/Scripts/CountDown.js" language="javascript"></script>   
+    <script type="text/javascript" language="javascript">
+    function disableContextMenu()
+    {  
+        window.frames["testContent"].document.oncontextmenu = function(){return false;};   
+        // Or use this
+        // document.getElementById("testContent").contentWindow.document.oncontextmenu = function(){alert("No way!"); return false;};;    
+    }
+    function ShowHide() {
+    }
+    </script>     
+</body>
+</html>

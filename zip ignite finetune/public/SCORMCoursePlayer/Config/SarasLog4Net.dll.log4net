@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+	<configSections>
+		<section name="log4net" type="System.Configuration.IgnoreSectionHandler" />
+	</configSections>
+	<log4net>
+		<appender name="RollingFile" type="log4net.Appender.RollingFileAppender">
+			<file value="Log/CoursePlayer.log" />
+			<appendToFile value="true" />
+			<rollingStyle value="Composite" />
+			<datePattern value="yyyyMMdd-HH" />
+			<maxSizeRollBackups value="-1" />
+			<maximumFileSize value="3MB" />
+			<layout type="log4net.Layout.PatternLayout">
+				<conversionPattern value="%n T: %d |L: %p |TH: %t |L: %c{2} |MSG: %m %n" />
+			</layout>
+		</appender>
+		<appender name="SMTPMail" type="log4net.Appender.SmtpAppender">
+			<to value="" />
+			<from value="prakash@excelindia.com" />
+			<subject value="SarasLog4Net Errors [VLE] : Development Server " />
+			<smtpHost value="192.168.1.32" />
+			<bufferSize value="1" />
+			<!-- 512, 1024 -->
+			<lossy value="true" />
+			<evaluator type="log4net.Core.LevelEvaluator">
+				<threshold value="ERROR"/>
+			</evaluator>
+			<layout type="log4net.Layout.PatternLayout">
+				<conversionPattern value=" T: %d |L: %p |TH: %t |L: %c{2} |MSG: %m %n" />
+			</layout>
+		</appender>
+		<appender name="ADONetAppender" type="log4net.Appender.ADONetAppender">
+			<param name="BufferSize" value="1" />
+			<param name="ConnectionType" value="System.Data.SqlClient.SqlConnection, System.Data, Version=1.1.4322.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+			<param name="ConnectionString" value="Server=Prakash\SQL2005;Database=SarasDashBoard;UID=sa;PWD=sa123;Pooling=true" />
+			<param name="CommandText" value="INSERT INTO Log4NetLog ([Date],[Thread],[Level],[Logger],[Message],[Exception],[SessionID],[NodeID],[UserID],[ProjectName]) VALUES (@log_date, @thread, @log_level, @logger, @message, @exception,@SessionId,'Prakash',@UserID,'VLE')" />
+			<param name="Parameter">
+				<param name="ParameterName" value="@log_date" />
+				<param name="DbType" value="DateTime" />
+				<param name="Layout" type="log4net.Layout.RawTimeStampLayout" />
+			</param>
+			<param name="Parameter">
+				<param name="ParameterName" value="@thread" />
+				<param name="DbType" value="String" />
+				<param name="Size" value="255" />
+				<param name="Layout" type="log4net.Layout.PatternLayout">
+					<param name="ConversionPattern" value="%t" />
+				</param>
+			</param>
+			<param name="Parameter">
+				<param name="ParameterName" value="@log_level" />
+				<param name="DbType" value="String" />
+				<param name="Size" value="50" />
+				<param name="Layout" type="log4net.Layout.PatternLayout">
+					<param name="ConversionPattern" value="%p" />
+				</param>
+			</param>
+			<param name="Parameter">
+				<param name="ParameterName" value="@logger" />
+				<param name="DbType" value="String" />
+				<param name="Size" value="255" />
+				<param name="Layout" type="log4net.Layout.PatternLayout">
+					<param name="ConversionPattern" value="%c" />
+				</param>
+			</param>
+			<param name="Parameter">
+				<param name="ParameterName" value="@message" />
+				<param name="DbType" value="String" />
+				<param name="Size" value="4000" />
+				<param name="Layout" type="log4net.Layout.PatternLayout">
+					<param name="ConversionPattern" value="%m" />
+				</param>
+			</param>
+			<param name="Parameter">
+				<param name="ParameterName" value="@exception" />
+				<param name="DbType" value="String" />
+				<param name="Size" value="4000" />
+				<param name="Layout" type="log4net.Layout.ExceptionLayout" />
+			</param>
+			<param name="Parameter">
+				<param name="ParameterName" value="@SessionID" />
+				<param name="DbType" value="String" />
+				<param name="Size" value="40" />
+				<param name="Layout" type="log4net.Layout.PatternLayout">
+					<param name="conversionPattern" value="%X{SessionID}" />
+				</param>
+			</param>
+			<param name="Parameter">
+				<param name="ParameterName" value="@NodeID" />
+				<param name="DbType" value="String" />
+				<param name="Size" value="50" />
+				<param name="Layout" type="log4net.Layout.PatternLayout">
+					<param name="conversionPattern" value="%X{NodeID}" />
+				</param>
+			</param>
+			<param name="Parameter">
+				<param name="ParameterName" value="@UserID" />
+				<param name="DbType" value="String" />
+				<param name="Size" value="50" />
+				<param name="Layout" type="log4net.Layout.PatternLayout">
+					<param name="conversionPattern" value="%X{UserID}" />
+				</param>
+			</param>
+			<param name="Parameter">
+				<param name="ParameterName" value="@ProjectName" />
+				<param name="DbType" value="String" />
+				<param name="Size" value="50" />
+				<param name="Layout" type="log4net.Layout.PatternLayout">
+					<param name="conversionPattern" value="%X{ProjectName}" />
+				</param>
+			</param>
+		</appender>
+		<root>
+			<level value="debug" />
+			<!-- ALL - DEBUG - INFO - WARN - ERROR - FATAL - OFF -->
+			<appender-ref ref="RollingFile" />
+			<appender-ref ref="ADONetAppender" />
+			<appender-ref ref="SMTPMail" />
+		</root>
+	</log4net>
+</configuration>

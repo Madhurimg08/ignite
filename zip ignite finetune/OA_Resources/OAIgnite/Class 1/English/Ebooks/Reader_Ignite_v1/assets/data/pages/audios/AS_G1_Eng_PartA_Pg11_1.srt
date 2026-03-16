@@ -1,0 +1,48 @@
+﻿1
+00:00:00,293 --> 00:00:02,746
+Kitty was a big cat.
+
+2
+00:00:03,072 --> 00:00:05,686
+She sat on a mat.
+
+3
+00:00:06,132 --> 00:00:09,057
+She wore a red hat.
+
+4
+00:00:09,882 --> 00:00:12,354
+A rat saw the cat.
+
+5
+00:00:12,768 --> 00:00:15,632
+He wanted to give her a pat.
+
+6
+00:00:16,345 --> 00:00:19,936
+But, his tail was stuck under the bat.
+
+7
+00:00:20,549 --> 00:00:23,555
+I saw a little bee.
+
+8
+00:00:24,514 --> 00:00:26,905
+That was sitting on a tree.
+
+9
+00:00:27,890 --> 00:00:30,079
+I climbed to see.
+
+10
+00:00:30,779 --> 00:00:32,902
+There I saw three.
+
+11
+00:00:33,555 --> 00:00:36,646
+Phew! I jumped off the tree.
+
+12
+00:00:37,341 --> 00:00:39,933
+I fell and hurt my knee.
+

@@ -1,0 +1,53 @@
+﻿1
+00:00:00,133 --> 00:00:02,873
+Bob had a tiny dog.
+
+2
+00:00:03,326 --> 00:00:06,793
+Bob and the dog went for a walk.
+
+3
+00:00:07,459 --> 00:00:10,456
+The street was full of fog.
+
+4
+00:00:10,996 --> 00:00:16,044
+So, the dog sat on the log and looked 
+at the frog.
+
+5
+00:00:16,844 --> 00:00:19,402
+Shelly had a shell.
+
+6
+00:00:20,221 --> 00:00:22,903
+She stuck it on a bell.
+
+7
+00:00:23,596 --> 00:00:26,731
+Nice! I shall tell.
+
+8
+00:00:27,317 --> 00:00:29,787
+She has done it very well.
+
+9
+00:00:30,207 --> 00:00:33,167
+Red is the colour of cherry.
+
+10
+00:00:33,787 --> 00:00:36,730
+Blue is the colour of berry.
+
+11
+00:00:37,163 --> 00:00:40,182
+Purple is the colour of raspberry
+
+12
+00:00:40,881 --> 00:00:44,227
+My garden has lots to carry.
+
+13
+00:00:44,894 --> 00:00:48,626
+Mother can make some juice from gooseberry.
+

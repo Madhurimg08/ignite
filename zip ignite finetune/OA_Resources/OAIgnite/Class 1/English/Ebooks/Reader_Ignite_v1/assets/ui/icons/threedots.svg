@@ -1,0 +1,20 @@
+<svg width="85" height="280" viewBox="0 0 85 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="84" height="279" rx="4.5" stroke="#9747FF" stroke-dasharray="10 5"/>
+<rect x="20" y="20" width="45" height="45" rx="22.5" fill="white"/>
+<path d="M50.875 41V44.75H47.125V41L50.875 41Z" fill="#7F7E7E"/>
+<path d="M44.3125 41V44.75H40.5625V41L44.3125 41Z" fill="#7F7E7E"/>
+<path d="M37.75 41V44.75L34 44.75L34 41L37.75 41Z" fill="#7F7E7E"/>
+<rect x="19" y="84" width="47" height="47" rx="23.5" fill="#EBEBEB"/>
+<rect x="19" y="84" width="47" height="47" rx="23.5" stroke="#EBEBEB" stroke-width="2"/>
+<path d="M50.875 106V109.75H47.125V106L50.875 106Z" fill="black"/>
+<path d="M44.3125 106V109.75H40.5625V106L44.3125 106Z" fill="black"/>
+<path d="M37.75 106V109.75L34 109.75L34 106L37.75 106Z" fill="black"/>
+<rect x="20" y="150" width="45" height="45" rx="22.5" fill="#26B0FF"/>
+<path d="M50.875 171V174.75H47.125V171L50.875 171Z" fill="white"/>
+<path d="M44.3125 171V174.75H40.5625V171L44.3125 171Z" fill="white"/>
+<path d="M37.75 171V174.75L34 174.75L34 171L37.75 171Z" fill="white"/>
+<rect x="20" y="215" width="45" height="45" rx="22.5" fill="white"/>
+<path d="M50.875 236V239.75H47.125V236L50.875 236Z" fill="#7F7E7E"/>
+<path d="M44.3125 236V239.75H40.5625V236L44.3125 236Z" fill="#7F7E7E"/>
+<path d="M37.75 236V239.75L34 239.75L34 236L37.75 236Z" fill="#7F7E7E"/>
+</svg>

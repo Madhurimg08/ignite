@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <style>
+	    video::-webkit-media-controls-fullscreen-button {
+		    display: block;
+	    }
+	     /*Hide Download Button*/        
+        video::-webkit-media-controls-enclosure
+        {
+            overflow: hidden;
+        }
+        
+        video::-webkit-media-controls-panel
+        {
+            width: calc(100% + 30px); /* Adjust as needed */
+        }
+        
+         video::-internal-media-controls-download-button
+        {
+            display: none;
+        }
+	    video::-webkit-media-controls-play-button {}
+	    video::-webkit-media-controls-timeline {}
+	    video::-webkit-media-controls-current-time-display{}
+	    video::-webkit-media-controls-time-remaining-display {}
+	    video::-webkit-media-controls-mute-button {}
+	    video::-webkit-media-controls-toggle-closed-captions-button {}
+	    video::-webkit-media-controls-volume-slider {}
+	    
+	    @media all and (height: 768px) and (width: 1366px) 
+	    {
+	       video{ height:500px!important;} 
+	        
+	    }
+	</style>    
+    <script language="javascript" type="text/javascript" src="Scripts/jquery.js"></script>
+    <script type="text/javascript" src="Scripts/jquery.media.js"></script>
+    <script type="text/javascript" language="javascript">
+        function LearningObject(AssetType, AssetName, AssetSubType, AssetLink, Class, Subject, Program, Module, Course, Unit, AssetId, ClassId, SubjectId, AssetTypeId, AssetSubTypeId, OrganizationName, IsTest) {
+            this.AssetType = AssetType; this.AssetName = AssetName; this.AssetSubType = AssetSubType; this.AssetLink = AssetLink; this.Class = Class; this.Subject = Subject; this.Program = Program; this.Module = Module;
+            this.Course = Course; this.Unit = Unit;
+            this.AssetId = AssetId; this.ClassId = ClassId; this.SubjectId = SubjectId; this.AssetTypeId = AssetTypeId; this.AssetSubTypeId = AssetSubTypeId; this.OrganizationName = OrganizationName; this.IsTest = IsTest;
+        }
+        var lasbrowsedResource;
+        var AmpersandReplace = '!and$';
+        $(document).ready(function () {
+            var query = location.search;
+            try {
+                query = query.toLowerCase();
+            }
+            catch (e) { }            
+            
+            if (query.search("filepath") == 1) {
+                queryValue = query.substring(query.indexOf("filepath=") + 9, query.length);
+                queryValue = queryValue.split(AmpersandReplace).join("&");
+                var AnchorTag = document.createElement("a");
+                AnchorTag.id = "anchor1";
+                AnchorTag.setAttribute("href", queryValue);
+                AnchorTag.style.position = "absolute";
+                AnchorTag.appendChild(document.createTextNode('Click here to download document'));
+
+                $("#container").append(AnchorTag);
+
+            }
+            else if (query.indexOf('.mp4') > -1) {
+                MP4Object(query);
+            }
+            else if (query.indexOf('.mp3') > -1 || query.indexOf('.wma') > -1) {
+                AudioObject(query);
+            }
+            else if (query.indexOf('.mpeg') > -1 || query.indexOf('.flv') > -1 || query.indexOf('.mpg') > -1 || query.indexOf('.rm') > -1) {
+                MediaPlayerObject(query);
+            }
+            else {
+                VideoObject();
+            }
+            if (qs("assetid") != '' && qs("assetname") != '') {
+                lasbrowsedResource = new LearningObject();
+                lasbrowsedResource.AssetId = qs("assetid");
+                lasbrowsedResource.AssetName = qs("assetname");
+            }
+
+        });
+
+        function VideoObject() {
+            var query = location.search;
+            var queryValue = query.substring(query.indexOf("videopath=") + 10, query.length);
+            queryValue = queryValue.split(AmpersandReplace).join("&");
+            var html = "";
+            html += '<object id="MediaPlayer" classid="CLSID:22d6f312-b0f6-11d0-94ab-0080c74c7e95" codebase="http://activex.microsoft.com/activex/controls/mplayer/en/nsmp2inf.cab#Version=6,4,5,715" standby="Loading Microsoft Windows Media Player components..." type="application/x-oleobject" width="580" height="390">';
+            html += '<param name="FileName" value="' + queryValue + '"/>';
+            html += '<param name="AnimationatStart" value="true"/>';
+            html += '<param name="TransparentatStart" value="true"/>';
+            html += '<param name="AutoStart" value="true"/>';
+            html += '<param name="ShowControls" value="1"/>';
+            html += '<embed type="application/x-mplayer2" pluginspage="http://www.microsoft.com/isapi/redir.dll?prd=windows&sbp=mediaplayer&ar=Media&sba=Plugin&" src="' + queryValue + '" name="MediaPlayer" showcontrols="1" width="720" height="360" autostart="True"></embed>';
+            html += "</object>";
+
+            document.getElementById("container").innerHTML = html;
+        }
+        //MP4 Player
+        function MP4Object(query) {            
+            var queryValue = query.substring(query.indexOf("path=") + 5, query.length - 1);
+            queryValue = queryValue.split(AmpersandReplace).join("&");
+            var html = "";
+            if (document.referrer != null && document.referrer.indexOf('isFull=1') > -1) {
+                html += '<video oncontextmenu="return false;" width="800" height="700" preload controls controlsList="nodownload">';
+            }
+            else
+                html += '<video oncontextmenu="return false;" width="800" height="550" preload controls controlsList="nodownload">';
+            html += '<source src="' + queryValue + '" type="video/mp4"/>';
+            html += "Your browser does not support the video tag.";
+            html += "</video>";
+
+            document.getElementById("container").innerHTML = html;
+        }
+        //MP3, FLV, WMA, RM
+        function MediaPlayerObject(query) {
+            var Url = "";
+            try {
+                Url = query.substring(query.indexOf("path=") + 5, query.length - 1);
+            }
+            catch (e) { }
+            if (Url.indexOf(".flv") > 0 || Url.indexOf(".mp3") > 0)
+                document.getElementById("ancFlvMedia").href = "Flash/mediaplayer.swf?file=" + Url;
+            else
+                document.getElementById("ancFlvMedia").href = Url;
+            if (Url.indexOf(".mp3") > 0 || Url.indexOf(".rm") > 0 || Url.indexOf(".wma") > 0)
+                $('a.media').media({ width: 600, height: 420 });
+            else
+                $('a.media').media({ width: 600, height: 450 });
+        }
+        //MP3 Player
+        function AudioObject(query) {
+            var queryValue = query.substring(query.indexOf("path=") + 5, query.length - 1);
+            queryValue = queryValue.split(AmpersandReplace).join("&");
+            var html = "";
+            html += '<audio oncontextmenu="return false;" width="800" height="600" controls="controls" controlsList="nodownload">';
+            if (query.indexOf('.wma') > -1) {
+                html += '<source src="' + queryValue + '" type="audio/wma"/>';
+            }
+            else {
+                html += '<source src="' + queryValue + '" type="audio/mpeg"/>';
+            }
+            html += "Your browser does not support the audio tag.";
+            html += "</audio>";
+
+            document.getElementById("container").innerHTML = html;
+        }
+        function qs(search_for) {
+            var query = window.location.search.substring(1);
+            var parms = query.split('&');
+            for (var i = 0; i < parms.length; i++) {
+                var pos = parms[i].indexOf('=');
+                if (pos > 0 && search_for == parms[i].substring(0, pos)) {
+                    return parms[i].substring(pos + 1)
+                }
+            }
+            return ""
+        }
+
+        function FillLearningObject(e) {
+            var t = JSON.stringify({
+                objLO: e
+            });
+            $.ajax({
+                url: "../K12Saras/School/Default.aspx/GenerateLOTags",
+                data: t,
+                type: "POST",
+                dataType: "json",
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                success: function (e) {
+                    try {
+                    } catch (e) { }
+                },
+                error: function (e, t, n) { }
+            })
+        }
+        function FunctionCall() {
+            if (lasbrowsedResource != null && lasbrowsedResource != undefined) {
+                lasbrowsedResource.IsTest = 2;
+                FillLearningObject(lasbrowsedResource);
+            }
+        }
+      
+    </script>
+</head>
+<body onunload="return FunctionCall();">
+    <center>
+        <div id="container">
+        </div>
+        <a href="#" class="media" id="ancFlvMedia" style="pointer-events:none"></a>
+    </center>
+</body>
+</html>

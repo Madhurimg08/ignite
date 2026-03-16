@@ -1,0 +1,154 @@
+.cssProgressStyle
+{
+	float: right;
+	top: 48%;
+	left: 50%;
+	position: absolute;
+}
+.ProgreeHideImg
+{
+	display: none;
+}
+.ProgreeShowImg
+{
+	display: block;
+}
+#contentContainer
+{
+    position:relative;
+    z-index:0;
+    overflow:hidden;
+}
+
+#contentFrame, #contentContainer, #testContent
+{
+    width:990px;
+}
+
+#contentContainer, #menu, #resources, #tab, #resourcesFrame, #contentFrame, #tabBorderFrame, #testContent
+{
+    height:600px;
+}
+
+#menu, #contentFrame, #menuFrame, #testContent
+{
+    position:absolute;
+    left:0;
+    top:0;
+}
+
+#menu, #menuFrame
+{
+    width:330px;            
+}
+
+#menu
+{
+    color:#fff;
+    overflow:hidden;
+}
+
+#contentFrame, #testContent
+{
+    z-index:5;
+}
+
+#resourcesFrame
+{
+    z-index:100;
+    background-color: transparent;
+    filter: alpha(opacity=0);
+    -moz-opacity: 0;       
+    opacity: 0;
+    width:305px; 
+    position:absolute;           
+}
+#tabBorderFrame
+{   
+    z-index:100;
+    background-color: Transparent;
+    filter: alpha(opacity=0);
+    -moz-opacity: 0;       
+    opacity: 0;
+    width:5px; 
+    position:absolute;
+    background-color: transparent;
+}
+#tabFrame
+{   
+    z-index:100;
+    background-color: Transparent;
+    filter: alpha(opacity=0);
+    -moz-opacity: 0;
+    opacity: 0;
+    margin-top:253px;
+    width:25px;
+    height:96px;
+    position:absolute;
+    background-color: transparent;
+}
+
+#menu
+{
+    z-index:150;
+}
+
+#tab
+{
+    float:left;
+    width:30px;
+    background-color: transparent;
+}
+
+#resources
+{
+    float:left;
+    background:#272727;
+    width:300px;
+    filter: alpha(opacity=90);
+    -moz-opacity: 0.9;       
+    opacity: 0.9;
+    margin:0;
+    overflow:auto;
+}
+
+#toggle
+{
+    background: url('../Images/tabClosed.png') no-repeat transparent; 
+    display:block;
+    width:30px;
+    height:96px;
+}
+
+#toggle .open
+{
+    background:  no-repeat;        
+}
+
+.tabBorder
+{
+    height:252px;
+    width:30px;
+    display:block;
+    background:url('../Images/tabborder.png') repeat-y;                        
+}
+.rep_tr_bdy
+{
+	height:525px;
+	width:286px;
+	overflow: auto;
+}
+.rep_tr_bdyportal
+{
+	height:595px;
+	width:286px;
+	overflow: auto;
+}
+.PopupFooter
+{
+	background-color: #0099D2;
+	height: 30px;
+	padding-top: 10px;
+	text-align: center;
+	width: 100%;
+}

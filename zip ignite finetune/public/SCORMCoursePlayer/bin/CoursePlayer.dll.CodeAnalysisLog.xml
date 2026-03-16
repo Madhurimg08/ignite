@@ -1,0 +1,360 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/xsl" href="c:\program files (x86)\microsoft visual studio\2017\professional\team tools\static analysis tools\fxcop\Xml\CodeAnalysisReport.xsl"?>
+<FxCopReport Version="15.0">
+ <Targets>
+  <Target Name="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\bin\CoursePlayer.dll">
+   <Modules>
+    <Module Name="courseplayer.dll">
+     <Namespaces>
+      <Namespace Name="CoursePlayer">
+       <Types>
+        <Type Name="DefaultScormPlayer" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Members>
+          <Member Name="#AssignmentDetails(System.Int64,System.Int64)" Kind="Method" Static="False" Accessibility="Private" ExternallyVisible="False">
+           <Messages>
+            <Message TypeName="TestForEmptyStringsUsingStringLength" Category="Microsoft.Performance" CheckId="CA1820" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Name="IsNullOrEmpty" Certainty="95" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DefaultScormPlayer.aspx.cs" Line="320">Replace the call to 'string.operator ==(string, string)' in 'DefaultScormPlayer.AssignmentDetails(long, long)' with a call to 'String.IsNullOrEmpty'.</Issue>
+            </Message>
+           </Messages>
+          </Member>
+          <Member Name="#GetCourseDetail(System.Int64)" Kind="Method" Static="False" Accessibility="Private" ExternallyVisible="False">
+           <Messages>
+            <Message Id="System.Int64.TryParse(System.String,System.Int64@)" TypeName="DoNotIgnoreMethodResults" Category="Microsoft.Usage" CheckId="CA1806" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Name="TryParse" Certainty="95" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DefaultScormPlayer.aspx.cs" Line="234">'DefaultScormPlayer.GetCourseDetail(long)' calls 'long.TryParse(string, out long)' but does not explicitly check whether the conversion succeeded. Either use the return value in a conditional statement or verify that the call site expects that the out argument will be set to the default value when the conversion fails.</Issue>
+            </Message>
+           </Messages>
+          </Member>
+          <Member Name="#GetLastBrowsedNodeId(System.Int64,System.Int64)" Kind="Method" Static="False" Accessibility="Private" ExternallyVisible="False">
+           <Messages>
+            <Message TypeName="Do not dispose objects multiple times" Category="Microsoft.Usage" CheckId="CA2202" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DefaultScormPlayer.aspx.cs" Line="302">Object 'sqlCon' can be disposed more than once in method 'DefaultScormPlayer.GetLastBrowsedNodeId(long, long)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 302</Issue>
+            </Message>
+           </Messages>
+          </Member>
+          <Member Name="#Page_Load(System.Object,System.EventArgs)" Kind="Method" Static="False" Accessibility="Family" ExternallyVisible="True">
+           <Messages>
+            <Message Id="System.Int64.TryParse(System.String,System.Int64@)" TypeName="DoNotIgnoreMethodResults" Category="Microsoft.Usage" CheckId="CA1806" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Name="TryParse" Certainty="95" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DefaultScormPlayer.aspx.cs" Line="72">'DefaultScormPlayer.Page_Load(object, EventArgs)' calls 'long.TryParse(string, out long)' but does not explicitly check whether the conversion succeeded. Either use the return value in a conditional statement or verify that the call site expects that the out argument will be set to the default value when the conversion fails.</Issue>
+             <Issue Name="TryParse" Certainty="95" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DefaultScormPlayer.aspx.cs" Line="73">'DefaultScormPlayer.Page_Load(object, EventArgs)' calls 'long.TryParse(string, out long)' but does not explicitly check whether the conversion succeeded. Either use the return value in a conditional statement or verify that the call site expects that the out argument will be set to the default value when the conversion fails.</Issue>
+             <Issue Name="TryParse" Certainty="95" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DefaultScormPlayer.aspx.cs" Line="123">'DefaultScormPlayer.Page_Load(object, EventArgs)' calls 'long.TryParse(string, out long)' but does not explicitly check whether the conversion succeeded. Either use the return value in a conditional statement or verify that the call site expects that the out argument will be set to the default value when the conversion fails.</Issue>
+             <Issue Name="TryParse" Certainty="95" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DefaultScormPlayer.aspx.cs" Line="124">'DefaultScormPlayer.Page_Load(object, EventArgs)' calls 'long.TryParse(string, out long)' but does not explicitly check whether the conversion succeeded. Either use the return value in a conditional statement or verify that the call site expects that the out argument will be set to the default value when the conversion fails.</Issue>
+            </Message>
+            <Message TypeName="RethrowToPreserveStackDetails" Category="Microsoft.Usage" CheckId="CA2200" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Certainty="95" Level="Error" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DefaultScormPlayer.aspx.cs" Line="140">'DefaultScormPlayer.Page_Load(object, EventArgs)' rethrows a caught exception and specifies it explicitly as an argument. Use 'throw' without an argument instead, in order to preserve the stack location where the exception was initially raised.</Issue>
+            </Message>
+           </Messages>
+          </Member>
+         </Members>
+        </Type>
+        <Type Name="DisplayTools" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Members>
+          <Member Name="#GetLearningSpaceUserStatus(System.Int64,System.Int64)" Kind="Method" Static="False" Accessibility="Public" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="NormalizeStringsToUppercase" Category="Microsoft.Globalization" CheckId="CA1308" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Name="ToUpperInvariant" Certainty="90" Level="Error" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DisplayTools.aspx.cs" Line="268">In method 'DisplayTools.GetLearningSpaceUserStatus(long, long)', replace the call to 'string.ToLower(CultureInfo)' with String.ToUpperInvariant().</Issue>
+             <Issue Name="ToUpperInvariant" Certainty="90" Level="Error" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DisplayTools.aspx.cs" Line="269">In method 'DisplayTools.GetLearningSpaceUserStatus(long, long)', replace the call to 'string.ToLower(CultureInfo)' with String.ToUpperInvariant().</Issue>
+            </Message>
+           </Messages>
+          </Member>
+          <Member Name="#SearchOnKeyword()" Kind="Method" Static="False" Accessibility="Private" ExternallyVisible="False">
+           <Messages>
+            <Message Id="System.Web.UI.WebControls.Label.set_Text(System.String)" TypeName="Do not pass literals as localized parameters" Category="Microsoft.Globalization" CheckId="CA1303" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Name="KnownValue" Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer" File="DisplayTools.aspx.cs" Line="227">Method 'DisplayTools.SearchOnKeyword()' passes a literal string as parameter 'value' of a call to 'Label.Text.set(string)'. Retrieve the following string(s) from a resource table instead: "Taggedtools, Discussion Forum".</Issue>
+            </Message>
+           </Messages>
+          </Member>
+         </Members>
+        </Type>
+        <Type Name="ScriptCompressorModule" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Members>
+          <Member Name="#System.Web.IHttpModule.Dispose()" Kind="Method" Static="False" Accessibility="Private" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="InterfaceMethodsShouldBeCallableByChildTypes" Category="Microsoft.Design" CheckId="CA1033" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Certainty="95" Level="Error" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\App_Code" File="ScriptCompressor.cs" Line="207">Make 'ScriptCompressorModule' sealed (a breaking change if this class has previously shipped), implement the method non-explicitly, or implement a new method that exposes the functionality of 'IHttpModule.Dispose()' and is visible to derived classes.</Issue>
+            </Message>
+           </Messages>
+          </Member>
+          <Member Name="#System.Web.IHttpModule.Init(System.Web.HttpApplication)" Kind="Method" Static="False" Accessibility="Private" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="InterfaceMethodsShouldBeCallableByChildTypes" Category="Microsoft.Design" CheckId="CA1033" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Certainty="95" Level="Error" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\App_Code" File="ScriptCompressor.cs" Line="212">Make 'ScriptCompressorModule' sealed (a breaking change if this class has previously shipped), implement the method non-explicitly, or implement a new method that exposes the functionality of 'IHttpModule.Init(HttpApplication)' and is visible to derived classes.</Issue>
+            </Message>
+           </Messages>
+          </Member>
+         </Members>
+        </Type>
+       </Types>
+      </Namespace>
+      <Namespace Name="CoursePlayer.Test">
+       <Types>
+        <Type Name="EncryptDecrypt" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Members>
+          <Member Name="#Decrypt(System.String,System.String)" Kind="Method" Static="False" Accessibility="Public" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="Do not dispose objects multiple times" Category="Microsoft.Usage" CheckId="CA2202" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Test" File="QuestionAndTest.aspx.cs" Line="355">Object 'cs' can be disposed more than once in method 'EncryptDecrypt.Decrypt(string, string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 355</Issue>
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Test" File="QuestionAndTest.aspx.cs" Line="355">Object 'ms' can be disposed more than once in method 'EncryptDecrypt.Decrypt(string, string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 355, 358</Issue>
+            </Message>
+           </Messages>
+          </Member>
+          <Member Name="#Encrypt(System.String,System.String)" Kind="Method" Static="False" Accessibility="Public" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="Do not dispose objects multiple times" Category="Microsoft.Usage" CheckId="CA2202" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Test" File="QuestionAndTest.aspx.cs" Line="324">Object 'cs' can be disposed more than once in method 'EncryptDecrypt.Encrypt(string, string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 324</Issue>
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Test" File="QuestionAndTest.aspx.cs" Line="324">Object 'ms' can be disposed more than once in method 'EncryptDecrypt.Encrypt(string, string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 324, 326</Issue>
+            </Message>
+           </Messages>
+          </Member>
+         </Members>
+        </Type>
+        <Type Name="QuestionAndTest" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Members>
+          <Member Name="#ComposeTest(System.String,System.String)" Kind="Method" Static="True" Accessibility="Public" ExternallyVisible="True">
+           <Messages>
+            <Message Id="System.Int64.TryParse(System.String,System.Int64@)" TypeName="DoNotIgnoreMethodResults" Category="Microsoft.Usage" CheckId="CA1806" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Name="TryParse" Certainty="95" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Test" File="QuestionAndTest.aspx.cs" Line="34">'QuestionAndTest.ComposeTest(string, string)' calls 'long.TryParse(string, out long)' but does not explicitly check whether the conversion succeeded. Either use the return value in a conditional statement or verify that the call site expects that the out argument will be set to the default value when the conversion fails.</Issue>
+            </Message>
+           </Messages>
+          </Member>
+          <Member Name="#GetAssetIdFromAssessment(System.Int64)" Kind="Method" Static="True" Accessibility="Private" ExternallyVisible="False">
+           <Messages>
+            <Message TypeName="Do not dispose objects multiple times" Category="Microsoft.Usage" CheckId="CA2202" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Test" File="QuestionAndTest.aspx.cs" Line="161">Object 'objSqlConnection' can be disposed more than once in method 'QuestionAndTest.GetAssetIdFromAssessment(long)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 161</Issue>
+            </Message>
+            <Message TypeName="RethrowToPreserveStackDetails" Category="Microsoft.Usage" CheckId="CA2200" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Certainty="95" Level="Error" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Test" File="QuestionAndTest.aspx.cs" Line="163">'QuestionAndTest.GetAssetIdFromAssessment(long)' rethrows a caught exception and specifies it explicitly as an argument. Use 'throw' without an argument instead, in order to preserve the stack location where the exception was initially raised.</Issue>
+            </Message>
+           </Messages>
+          </Member>
+         </Members>
+        </Type>
+       </Types>
+      </Namespace>
+      <Namespace Name="CoursePlayer.Utility">
+       <Types>
+        <Type Name="BasePage" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Members>
+          <Member Name="#Finalize()" Kind="Method" Static="False" Accessibility="Family" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="ImplementIDisposableCorrectly" Category="Microsoft.Design" CheckId="CA1063" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="Breaking">
+             <Issue Name="FinalizeImplementation" Certainty="95" Level="Error" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="BasePage.cs" Line="42">Modify 'BasePage.~BasePage()' so that it calls Dispose(false) and then returns.</Issue>
+            </Message>
+            <Message TypeName="RemoveEmptyFinalizers" Category="Microsoft.Performance" CheckId="CA1821" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="BasePage.cs" Line="42">'BasePage' implements a finalizer that only calls conditionally emitted methods or the base type finalizer. Remove the finalizer or ensure that it is only conditionally compiled into the assembly. If this violation occurs against a finalizer that is entirely wrapped in a conditionally-emitted block of code, suppress this message.</Issue>
+            </Message>
+           </Messages>
+          </Member>
+         </Members>
+        </Type>
+        <Type Name="BasePage+EncryptDecrypt" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Members>
+          <Member Name="#Decrypt(System.String,System.String)" Kind="Method" Static="False" Accessibility="Public" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="Do not dispose objects multiple times" Category="Microsoft.Usage" CheckId="CA2202" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="BasePage.cs" Line="322">Object 'cs' can be disposed more than once in method 'BasePage.EncryptDecrypt.Decrypt(string, string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 322</Issue>
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="BasePage.cs" Line="322">Object 'ms' can be disposed more than once in method 'BasePage.EncryptDecrypt.Decrypt(string, string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 322, 325</Issue>
+            </Message>
+           </Messages>
+          </Member>
+          <Member Name="#Encrypt(System.String,System.String)" Kind="Method" Static="False" Accessibility="Public" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="Do not dispose objects multiple times" Category="Microsoft.Usage" CheckId="CA2202" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="BasePage.cs" Line="291">Object 'cs' can be disposed more than once in method 'BasePage.EncryptDecrypt.Encrypt(string, string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 291</Issue>
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="BasePage.cs" Line="291">Object 'ms' can be disposed more than once in method 'BasePage.EncryptDecrypt.Encrypt(string, string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 291, 293</Issue>
+            </Message>
+           </Messages>
+          </Member>
+         </Members>
+        </Type>
+        <Type Name="Editor" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Members>
+          <Member Name="#btnSaveText_Click(System.Object,System.EventArgs)" Kind="Method" Static="False" Accessibility="Family" ExternallyVisible="True">
+           <Messages>
+            <Message Id="System.Web.UI.WebControls.Label.set_Text(System.String)" TypeName="Do not pass literals as localized parameters" Category="Microsoft.Globalization" CheckId="CA1303" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Name="KnownValue" Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="Editor.aspx.cs" Line="127">Method 'Editor.btnSaveText_Click(object, EventArgs)' passes a literal string as parameter 'value' of a call to 'Label.Text.set(string)'. Retrieve the following string(s) from a resource table instead: "Notes Saved Successfully".</Issue>
+            </Message>
+           </Messages>
+          </Member>
+          <Member Name="#IsValidQueryStrings()" Kind="Method" Static="False" Accessibility="Family" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="TestForEmptyStringsUsingStringLength" Category="Microsoft.Performance" CheckId="CA1820" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+             <Issue Name="IsNullOrEmpty" Certainty="95" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="Editor.aspx.cs" Line="40">Replace the call to 'string.Equals(string)' in 'Editor.IsValidQueryStrings()' with a call to 'String.IsNullOrEmpty'.</Issue>
+             <Issue Name="IsNullOrEmpty" Certainty="95" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="Editor.aspx.cs" Line="42">Replace the call to 'string.Equals(string)' in 'Editor.IsValidQueryStrings()' with a call to 'String.IsNullOrEmpty'.</Issue>
+             <Issue Name="IsNullOrEmpty" Certainty="95" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="Editor.aspx.cs" Line="44">Replace the call to 'string.Equals(string)' in 'Editor.IsValidQueryStrings()' with a call to 'String.IsNullOrEmpty'.</Issue>
+            </Message>
+           </Messages>
+          </Member>
+         </Members>
+        </Type>
+        <Type Name="Logging" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Messages>
+          <Message TypeName="MarkISerializableTypesWithSerializable" Category="Microsoft.Usage" CheckId="CA2237" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="NonBreaking">
+           <Issue Certainty="95" Level="Error">Add [Serializable] to 'Logging' as this type implements ISerializable.</Issue>
+          </Message>
+         </Messages>
+        </Type>
+        <Type Name="QueryStringValidation" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Members>
+          <Member Name="#Decrypt(System.String)" Kind="Method" Static="True" Accessibility="Public" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="Do not dispose objects multiple times" Category="Microsoft.Usage" CheckId="CA2202" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="QueryStringModule.cs" Line="224">Object 'decryptor' can be disposed more than once in method 'QueryStringValidation.Decrypt(string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 224</Issue>
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="QueryStringModule.cs" Line="186">Object 'memoryStream' can be disposed more than once in method 'QueryStringValidation.Decrypt(string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 186, 226, 228</Issue>
+            </Message>
+           </Messages>
+          </Member>
+          <Member Name="#Encrypt(System.String)" Kind="Method" Static="True" Accessibility="Public" ExternallyVisible="True">
+           <Messages>
+            <Message TypeName="Do not dispose objects multiple times" Category="Microsoft.Usage" CheckId="CA2202" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="QueryStringModule.cs" Line="150">Object 'encryptor' can be disposed more than once in method 'QueryStringValidation.Encrypt(string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 150</Issue>
+             <Issue Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="QueryStringModule.cs" Line="112">Object 'memoryStream' can be disposed more than once in method 'QueryStringValidation.Encrypt(string)'. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 112, 152, 154</Issue>
+            </Message>
+           </Messages>
+          </Member>
+         </Members>
+        </Type>
+        <Type Name="SarasLog4NetLogger" Kind="Class" Accessibility="Public" ExternallyVisible="True">
+         <Members>
+          <Member Name="#LogDebug(System.String,System.String)" Kind="Method" Static="False" Accessibility="Public" ExternallyVisible="True">
+           <Messages>
+            <Message Id="CoursePlayer.Utility.SarasLog4NetLogger.GetFormatMessage(System.Int32,System.String)" TypeName="Do not pass literals as localized parameters" Category="Microsoft.Globalization" CheckId="CA1303" Status="Active" Created="2025-07-03 06:57:52Z" FixCategory="DependsOnFix">
+             <Issue Name="KnownValue" Certainty="75" Level="Warning" Path="E:\TFS 2017\K12\Dev_Customer\OUPI_OA_V8_Tuning\Manifest\SCORMCoursePlayer\ScormCoursePlayer\Utility" File="SarasLogger.cs" Line="80">Method 'SarasLog4NetLogger.LogDebug(string, string)' passes a literal string as parameter 'message' of a call to 'SarasLog4NetLogger.GetFormatMessage(int, string)'. Retrieve the following string(s) from a resource table instead: " -&gt; ".</Issue>
+            </Message>
+           </Messages>
+          </Member>
+         </Members>
+        </Type>
+       </Types>
+      </Namespace>
+     </Namespaces>
+    </Module>
+   </Modules>
+  </Target>
+ </Targets>
+ <Rules>
+  <Rule TypeName="Do not dispose objects multiple times" Category="Microsoft.Usage" CheckId="CA2202">
+   <Name>Do not dispose objects multiple times</Name>
+   <Description>A correctly implemented Dispose method can be called multiple times without throwing an exception. However, this is not guaranteed and to avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.</Description>
+   <Resolution Name="Default">Object {0} can be disposed more than once in method {1}. To avoid generating a System.ObjectDisposedException you should not call Dispose more than one time on an object.: Lines: 355</Resolution>
+   <Owner>RuleOwner</Owner>
+   <Url>http://msdn.microsoft.com/library/ms182334.aspx</Url>
+   <Email />
+   <MessageLevel Certainty="75">Warning</MessageLevel>
+   <File Name="dataflowrules.dll" Version="15.0.0.0" />
+  </Rule>
+  <Rule TypeName="Do not pass literals as localized parameters" Category="Microsoft.Globalization" CheckId="CA1303">
+   <Name>Do not pass literals as localized parameters</Name>
+   <Description>Literal strings that are embedded in source code are difficult to localize. Avoid passing literal strings as arguments in circumstances where a localized string is generally expected.</Description>
+   <Resolution Name="KnownValue">Method {0} passes a literal string as parameter '{1}' of a call to {2}. Retrieve the following string(s) from a resource table instead: {3}.</Resolution>
+   <Owner>RuleOwner</Owner>
+   <Url>http://msdn.microsoft.com/library/ms182187.aspx</Url>
+   <Email />
+   <MessageLevel Certainty="75">Warning</MessageLevel>
+   <File Name="dataflowrules.dll" Version="15.0.0.0" />
+  </Rule>
+  <Rule TypeName="DoNotIgnoreMethodResults" Category="Microsoft.Usage" CheckId="CA1806">
+   <Name>Do not ignore method results</Name>
+   <Description>The result of methods that return new instances of strings should be assigned to a variable and subsequently used. If the result of a method that creates a new object, such as String.ToLower(), is not assigned to a variable, the call is wasted.</Description>
+   <Resolution Name="TryParse">{0} calls {1} but does not explicitly check whether the conversion succeeded. Either use the return value in a conditional statement or verify that the call site expects that the out argument will be set to the default value when the conversion fails.</Resolution>
+   <Owner />
+   <Url>http://msdn.microsoft.com/library/ms182273.aspx</Url>
+   <Email>[none]</Email>
+   <MessageLevel Certainty="95">Warning</MessageLevel>
+   <File Name="usagerules.dll" Version="15.0.0.0" />
+  </Rule>
+  <Rule TypeName="ImplementIDisposableCorrectly" Category="Microsoft.Design" CheckId="CA1063">
+   <Name>Implement IDisposable correctly</Name>
+   <Description>All IDisposable types should implement the Dispose pattern correctly.</Description>
+   <Resolution Name="FinalizeImplementation">Modify {0} so that it calls Dispose(false) and then returns.</Resolution>
+   <Owner />
+   <Url>http://msdn.microsoft.com/library/ms244737.aspx</Url>
+   <Email>[none]</Email>
+   <MessageLevel Certainty="95">Error</MessageLevel>
+   <File Name="designrules.dll" Version="15.0.0.0" />
+  </Rule>
+  <Rule TypeName="InterfaceMethodsShouldBeCallableByChildTypes" Category="Microsoft.Design" CheckId="CA1033">
+   <Name>Interface methods should be callable by child types</Name>
+   <Description>Explicit method implementations are defined with private accessibility. Classes that derive from classes with explicit method implementations and choose to re-declare them on the class will not be able to call into the base class implementation unless the base class has provided an alternate method with appropriate accessibility. When overriding a base class method that has been hidden by explicit interface implementation, in order to call into the base class implementation, a derived class must cast the base pointer to the relevant interface. When calling through this reference, however, the derived class implementation will actually be invoked, resulting in recursion and an eventual stack overflow.</Description>
+   <Resolution Name="Default">Make {0} sealed (a breaking change if this class has previously shipped), implement the method non-explicitly, or implement a new method that exposes the functionality of {1} and is visible to derived classes.</Resolution>
+   <Owner />
+   <Url>http://msdn.microsoft.com/library/ms182153.aspx</Url>
+   <Email>[none]</Email>
+   <MessageLevel Certainty="95">Error</MessageLevel>
+   <File Name="designrules.dll" Version="15.0.0.0" />
+  </Rule>
+  <Rule TypeName="MarkISerializableTypesWithSerializable" Category="Microsoft.Usage" CheckId="CA2237">
+   <Name>Mark ISerializable types with SerializableAttribute</Name>
+   <Description>The System.Runtime.Serialization.ISerializable interface allows the type to customize its serialization, while the Serializable attribute enables the runtime to recognize the type as being serializable.</Description>
+   <Resolution Name="Default">Add [Serializable] to {0} as this type implements ISerializable.</Resolution>
+   <Owner />
+   <Url>http://msdn.microsoft.com/library/ms182350.aspx</Url>
+   <Email>[none]</Email>
+   <MessageLevel Certainty="75">Warning</MessageLevel>
+   <File Name="usagerules.dll" Version="15.0.0.0" />
+  </Rule>
+  <Rule TypeName="NormalizeStringsToUppercase" Category="Microsoft.Globalization" CheckId="CA1308">
+   <Name>Normalize strings to uppercase</Name>
+   <Description>Strings should be normalized to upper-case.</Description>
+   <Resolution Name="ToUpperInvariant">In method {0}, replace the call to {1} with String.ToUpperInvariant().</Resolution>
+   <Owner />
+   <Url>http://msdn.microsoft.com/library/bb386042.aspx</Url>
+   <Email>[none]</Email>
+   <MessageLevel Certainty="90">Error</MessageLevel>
+   <File Name="globalizationrules.dll" Version="15.0.0.0" />
+  </Rule>
+  <Rule TypeName="RemoveEmptyFinalizers" Category="Microsoft.Performance" CheckId="CA1821">
+   <Name>Remove empty finalizers</Name>
+   <Description>Finalizers should be avoided where possible, to avoid the additional performance overhead involved in tracking object lifetime.</Description>
+   <Resolution Name="Default">{0} implements a finalizer that only calls conditionally emitted methods or the base type finalizer. Remove the finalizer or ensure that it is only conditionally compiled into the assembly. If this violation occurs against a finalizer that is entirely wrapped in a conditionally-emitted block of code, suppress this message.</Resolution>
+   <Owner />
+   <Url>http://msdn.microsoft.com/library/bb264476.aspx</Url>
+   <Email>[none]</Email>
+   <MessageLevel Certainty="75">Warning</MessageLevel>
+   <File Name="performancerules.dll" Version="15.0.0.0" />
+  </Rule>
+  <Rule TypeName="RethrowToPreserveStackDetails" Category="Microsoft.Usage" CheckId="CA2200">
+   <Name>Rethrow to preserve stack details</Name>
+   <Description>Use the IL rethrow instruction to preserve original stack details when re-raising a caught exception.</Description>
+   <Resolution Name="Default">{0} rethrows a caught exception and specifies it explicitly as an argument. Use 'throw' without an argument instead, in order to preserve the stack location where the exception was initially raised.</Resolution>
+   <Owner />
+   <Url>http://msdn.microsoft.com/library/ms182363.aspx</Url>
+   <Email>[none]</Email>
+   <MessageLevel Certainty="95">Error</MessageLevel>
+   <File Name="usagerules.dll" Version="15.0.0.0" />
+  </Rule>
+  <Rule TypeName="TestForEmptyStringsUsingStringLength" Category="Microsoft.Performance" CheckId="CA1820">
+   <Name>Test for empty strings using string length</Name>
+   <Description>To test for empty strings, check if String.Length is equal to zero. Constructs such as "".Equals(someString) and String.Empty.Equals(someString) are less efficient than testing the string length. Replace these with checks for someString.Length == 0.</Description>
+   <Resolution Name="IsNullOrEmpty">Replace the call to {0} in {1} with a call to 'String.IsNullOrEmpty'.</Resolution>
+   <Owner />
+   <Url>http://msdn.microsoft.com/library/ms182279.aspx</Url>
+   <Email>[none]</Email>
+   <MessageLevel Certainty="95">Warning</MessageLevel>
+   <File Name="performancerules.dll" Version="15.0.0.0" />
+  </Rule>
+ </Rules>
+ <Localized>
+  <String Key="Category">Category</String>
+  <String Key="Certainty">Certainty</String>
+  <String Key="CollapseAll">Collapse All</String>
+  <String Key="CheckId">Check Id</String>
+  <String Key="Error">Error</String>
+  <String Key="Errors">error(s)</String>
+  <String Key="ExpandAll">Expand All</String>
+  <String Key="Help">Help</String>
+  <String Key="Line">Line</String>
+  <String Key="Messages">message(s)</String>
+  <String Key="LocationNotStoredInPdb">[Location not stored in Pdb]</String>
+  <String Key="Project">Project</String>
+  <String Key="Resolution">Resolution</String>
+  <String Key="Rule">Rule</String>
+  <String Key="RuleFile">Rule File</String>
+  <String Key="RuleDescription">Rule Description</String>
+  <String Key="Source">Source</String>
+  <String Key="Status">Status</String>
+  <String Key="Target">Target</String>
+  <String Key="Warning">Warning</String>
+  <String Key="Warnings">warning(s)</String>
+  <String Key="ReportTitle">Code Analysis Report</String>
+ </Localized>
+</FxCopReport>

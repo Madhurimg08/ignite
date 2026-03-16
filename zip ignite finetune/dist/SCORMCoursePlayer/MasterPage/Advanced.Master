@@ -1,0 +1,95 @@
+<%@ Master Language="C#" AutoEventWireup="true" Codebehind="Advanced.master.cs" Inherits="CoursePlayer.MasterPage.Advanced" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>SARAS - Course Player</title>
+    <link rel="stylesheet" type="text/css" href="../Styles/Advanced.css" />
+    <link rel="stylesheet" type="text/css" href="../source/tree_component.css" />
+</head>
+<body oncontextmenu="return false" onunload="CommitPreviousStatus()">
+    <form id="form1" runat="server">
+        <div>
+            <div id="MessageHolder" class="FS_messageClosed"><a id="MessageClose" href="javascript:messageCloseRef();">X</a><div id="lblmessage" class="FS_messageBoxInner"></div></div>
+            <div>
+                <div class="cmn_clr"></div>
+                <div class="cpl_toolbr_area">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td width="31%" id="Topicref">
+                                <div id="divTopic" class="tlbr_tabs"><ul><li><a href="#"><span>Topic Reference</span></a></li></ul></div>
+                            </td>
+                            <td width="14%" id="Mail">
+                                <div id="divMail" class="tlbr_tabs"><ul><li><a href="#"><span>Mail</span></a></li></ul></div>
+                            </td>
+                            <td width="40%" id="Tools">
+                                <div id="divActivity" class="tlbr_tabs"><ul><li><a href="#"><span>Activity</span></a></li></ul></div>
+                            </td>
+                            <td id="Timer">
+                                <div id="divTime" class="tlbr_tabs"><ul><li><a href="#"><span>Timer</span></a></li></ul></div>
+                            </td>
+                            <td align="right"><a href="#">
+                                <img style="cursor: pointer" title="Close" src='<%=Request.ApplicationPath %>/Images/close_btn.gif' alt="Close" onclick="closeandNavigate()" /></a>
+                            </td>
+                        </tr>
+                    </table><div class="cmn_flt_lft cpl_tlbr_lc"></div><div class="cmn_flt_rght cpl_tlbr_rc"></div>
+                    <div class="cpl_toolbr_bg">
+                        <div class="tlbr_itms">
+                            <div style="overflow: hidden; position: relative; height: 70px">
+                                <div id="test2">
+                                    <table cellpadding="0" cellspacing="0" width="100%">
+                                        <tr>
+                                            <td style="width:29.5%">
+                                                <div>
+                                                    <ul>
+                                                        <li id="liFiles" style="display:none" class="selected"><a href="#"><span><img src='<%=Request.ApplicationPath %>/Images/files_icn.gif' alt="Files" id="IBtnFiles" class="imagebtn" style="height: 29px; width: 32px" onclick="OpenPreferences('files')" /><br />Files</span> </a></li>
+                                                        <li id="liNotes" style="display:none" class="selected"><a href="#"><span><img src='<%=Request.ApplicationPath %>/Images/notes_icn.gif' alt="Notes" id="IBtnNotes" class="imagebtn" style="height: 29px; width: 32px" onclick="OpenPreferences('notes')" /><br />Notes</span></a></li>
+                                                        <li id="liRelatedLinks" style="display:none" class="selected"><a href="#"><span><img src='<%=Request.ApplicationPath %>/Images/rel_lnk_icn.gif' alt="Related Links" id="IBtnRelatedLink" class="imagebtn" style="height: 29px; width: 32px" onclick="OpenPreferences('relatedlink')" /><br />Related Links</span></a></li>
+                                                        <li id="liBookmark" style="display:none" class="selected"><a href="#"><span><img src='<%=Request.ApplicationPath %>/Images/bkmr_icn.gif' alt="BookMark" id="imgBookMark" class="imagebtn" style="height: 29px; width: 32px" onclick="OpenPreferences('bookmark')" /><br />BookMark</span></a> </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                            <td style="width:13.5%">
+                                                <div>
+                                                    <ul>
+                                                        <li class="selected" id="liCmail" style="display:none"><a href="#"><span><img src="<%=Request.ApplicationPath %>/Images/c_m_icn.gif" style="height: 29px; width: 32px" id="imgCmail" alt="C-Mail" onclick="OpenPreferences('cmail')" /><br />Cmail</span></a></li>
+                                                        <li class="selected" id="liEmail" style="display:none"><a href="#"><span><img src="<%=Request.ApplicationPath %>/Images/e_m_icn.gif" style="height: 29px; width: 32px" alt="E-Mail" id="imgEmail" onclick="OpenPreferences('email')" /><br />Email</span></a></li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                            <td style="width:39%">
+                                                <div>
+                                                    <ul>
+                                                        <li class="selected" id="liBlog" style="display:none"><a href="#"><span><img src="<%=Request.ApplicationPath %>/Images/blog_icn.gif" class="imagebtn" style="height: 29px; width: 32px" id="imgBlog" alt="Blog" onclick="OpenPreferences('blog')" /><br />Blog</span></a></li>
+                                                        <li class="selected" id="liDF" style="display:none"><a href="#"><span><img id="imgDiscussionForum" class="imagebtn" style="height: 29px; width: 32px" src="<%=Request.ApplicationPath %>/Images/df_icn.gif" alt='Discussion forum' onclick="OpenPreferences('discussionforum')" /><br />Discussion forum</span></a></li>
+                                                        <li class="selected" id="liPodcast" style="display:none"><a href="#"><span><img src="<%=Request.ApplicationPath %>/Images/pod_icn.gif" class="imagebtn" style="height: 29px; width: 32px" id="imgPodcast" alt="Podcast" onclick="OpenPreferences('podcast')" /><br />Podcast</span></a></li>
+                                                        <li class="selected" id="liRSS" style="display:none"><a href="#"><span><img src="<%=Request.ApplicationPath %>/Images/RSS_icn.gif" class="imagebtn" style="height: 29px; width: 32px" id="imgRSS" alt="Rss Feeds" onclick="OpenPreferences('rss')" /><br />RssFeeds</span></a></li>
+                                                        <li class="selected" id="liWiki" style="display:none"><a href="#"><span><img src="<%=Request.ApplicationPath %>/Images/wiki_icn.gif" class="imagebtn" style="height: 29px; width: 32px" id="imgWiki" alt="Wiki" onclick="OpenPreferences('wiki')" /><br />Wiki</span></a> </li>
+                                                    </ul>
+                                                </div>
+                                            </td>
+                                            <td style="width:14%">
+                                                <span id="CountDownPanel" style="font-size: 2em"></span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cmn_clr">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+
+    <script type="text/javascript" src="<%=Request.ApplicationPath %>/Scripts/CountDown.js"
+        language="javascript"></script>
+        <script type="text/javascript" language="javascript">
+            function ShowHide() {
+            }
+        </script>
+</body>
+</html>
